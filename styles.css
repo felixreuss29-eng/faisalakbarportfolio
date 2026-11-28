@@ -487,6 +487,7 @@ button { font: inherit; }
   font-size: 13px;
   line-height: 1.65;
   color: var(--muted);
+  overflow-wrap: anywhere;
 }
 
 /* ---------- PROJECTS ---------- */
@@ -809,7 +810,7 @@ button { font: inherit; }
   .timeline__index { left: -24px; width: 18px; font-size: 12px; }
   .timeline__item { padding-bottom: 56px; }
   .timeline__item h3 { font-size: 21px; }
-  .timeline__desc { font-size: 12px; }
+  .timeline__desc { max-width: none; font-size: 12px; }
 
   .projects__grid { margin-top: 26px; grid-template-columns: 1fr; row-gap: 60px; }
   .preview { height: 220px; }
