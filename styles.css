@@ -12,8 +12,30 @@
   --side-dim: #6E6E6E;
   --sidebar-bg: #101010;
   --sidebar-line: #333333;
-  --display: "Winky Rough", "Trebuchet MS", Arial, sans-serif;
-  --sans: "Inter", Arial, sans-serif;
+  --font-heading: "Plus Jakarta Sans", "Segoe UI", Arial, sans-serif;
+  --font-body: "Inter", Arial, sans-serif;
+  --font-mono: "Space Mono", "Courier New", monospace;
+
+  --fs-hero: clamp(44px, 8vw, 76px);
+  --fs-section: clamp(32px, 6vw, 44px);
+  --fs-subheading: clamp(21px, 2.4vw, 26px);
+  --fs-card: 20px;
+  --fs-body: clamp(15px, 1.05vw, 17px);
+  --fs-small: clamp(11px, .85vw, 13px);
+  --fs-mono: clamp(11px, .8vw, 12px);
+  --fs-contact: clamp(22px, 1.8vw, 28px);
+  --fs-logo: clamp(15px, 1.2vw, 18px);
+
+  --lh-heading: 1.14;
+  --lh-subheading: 1.35;
+  --lh-body: 1.6;
+  --lh-small: 1.5;
+
+  --ls-heading: -.025em;
+  --ls-subheading: -.015em;
+  --ls-body: -.005em;
+  --ls-nav: .01em;
+  --ls-mono: .04em;
 }
 
 [data-theme="dark"] {
@@ -36,14 +58,14 @@
 html {
   scroll-behavior: smooth;
   scroll-padding-top: 72px;
-  font-family: var(--sans);
+  font-family: var(--font-body);
 }
 
 body {
   margin: 0;
   background: var(--paper);
   color: var(--ink);
-  font-family: var(--sans);
+  font-family: var(--font-body);
   -webkit-font-smoothing: antialiased;
 }
 
@@ -79,7 +101,7 @@ button { font: inherit; }
 
 .sidebar__name {
   margin: 0;
-  font-family: var(--display);
+  font-family: var(--font-heading);
   font-size: 30px;
   line-height: 1;
   letter-spacing: 0;
@@ -219,7 +241,7 @@ button { font: inherit; }
 }
 .theme-toggle--header:hover { color: var(--white); }
 .mobile-nav__logo {
-  font-family: var(--display);
+  font-family: var(--font-heading);
   font-size: 16px;
   letter-spacing: 0;
   color: var(--white);
@@ -261,7 +283,7 @@ button { font: inherit; }
   display: flex;
   align-items: center;
   justify-content: space-between;
-  font-family: var(--display);
+  font-family: var(--font-heading);
   font-size: 18px;
   color: var(--white);
 }
@@ -323,7 +345,7 @@ body.menu-open { overflow: hidden; }
 
 .section__title {
   margin: 0;
-  font-family: var(--display);
+  font-family: var(--font-heading);
   font-size: 52px;
   font-weight: 700;
   line-height: 1.12;
@@ -360,7 +382,7 @@ body.menu-open { overflow: hidden; }
 
 .hero__name {
   margin: 58px 0 0;
-  font-family: var(--display);
+  font-family: var(--font-heading);
   font-size: 88px;
   font-weight: 700;
   line-height: 1.02;
@@ -370,7 +392,7 @@ body.menu-open { overflow: hidden; }
 .hero__tagline {
   margin: 48px 0 0;
   max-width: 540px;
-  font-family: var(--sans);
+  font-family: var(--font-body);
   font-size: 24px;
   font-weight: 500;
   line-height: 1.45;
@@ -524,7 +546,7 @@ body.menu-open { overflow: hidden; }
   color: var(--burgundy);
 }
 .info-row strong {
-  font-family: var(--display);
+  font-family: var(--font-heading);
   font-size: 19px;
   font-weight: 700;
   line-height: 1.3;
@@ -549,7 +571,7 @@ body.menu-open { overflow: hidden; }
 .skills__list li {
   padding: 16px 0;
   border-bottom: 1px solid var(--line-soft);
-  font-family: var(--display);
+  font-family: var(--font-heading);
   font-size: 21px;
   line-height: 1.3;
 }
@@ -581,7 +603,7 @@ body.menu-open { overflow: hidden; }
   left: -56px;
   top: 0;
   width: 30px;
-  font-family: var(--display);
+  font-family: var(--font-heading);
   font-size: 16px;
   line-height: 1;
   letter-spacing: 0;
@@ -596,7 +618,7 @@ body.menu-open { overflow: hidden; }
 }
 .timeline__item h3 {
   margin: 16px 0 0;
-  font-family: var(--display);
+  font-family: var(--font-heading);
   font-size: 23px;
   font-weight: 700;
   line-height: 1.25;
@@ -647,7 +669,7 @@ body.menu-open { overflow: hidden; }
 }
 .project h3 {
   margin: 12px 0 0;
-  font-family: var(--display);
+  font-family: var(--font-heading);
   font-size: 26px;
   font-weight: 700;
   line-height: 1.2;
@@ -703,7 +725,7 @@ body.menu-open { overflow: hidden; }
 }
 .achievement-item__heading {
   margin: 18px 0 0;
-  font-family: var(--display);
+  font-family: var(--font-heading);
   font-size: 20px;
   font-weight: 700;
   line-height: 1.3;
@@ -753,7 +775,7 @@ body.menu-open { overflow: hidden; }
 .contact__email a {
   display: inline-block;
   margin-top: 10px;
-  font-family: var(--sans);
+  font-family: var(--font-body);
   font-size: 24px;
   font-weight: 600;
   letter-spacing: -.3px;
@@ -884,7 +906,7 @@ body.menu-open { overflow: hidden; }
     z-index: 60;
   }
   .mobile-nav__logo {
-    font-family: var(--display);
+    font-family: var(--font-heading);
     font-size: 16px;
     letter-spacing: 0;
     color: var(--white);
@@ -926,7 +948,7 @@ body.menu-open { overflow: hidden; }
     display: flex;
     align-items: center;
     justify-content: space-between;
-    font-family: var(--display);
+    font-family: var(--font-heading);
     font-size: 18px;
     color: var(--white);
   }
@@ -1021,4 +1043,168 @@ body.menu-open { overflow: hidden; }
   html { scroll-behavior: auto; }
   .js .reveal { opacity: 1; transform: none; transition: none; }
   *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+}
+
+/* ---------- GLOBAL TYPOGRAPHY SYSTEM ---------- */
+/* Plus Jakarta Sans = headings / navigation / buttons.
+   Inter = body copy. Space Mono = technical and editorial metadata. */
+html,
+body {
+  font-family: var(--font-body);
+  font-size: var(--fs-body);
+  font-weight: 400;
+  line-height: var(--lh-body);
+  letter-spacing: var(--ls-body);
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  line-height: var(--lh-heading);
+  letter-spacing: var(--ls-heading);
+}
+
+p {
+  font-family: var(--font-body);
+  font-weight: 400;
+  line-height: var(--lh-body);
+  letter-spacing: var(--ls-body);
+}
+
+/* Small uppercase metadata and technical labels */
+.sidebar__subtitle,
+.sidebar__copy,
+.theme-toggle,
+.hero__eyebrow,
+.hero__count,
+.section__index,
+.info-row span,
+.skills__label,
+.timeline__meta,
+.timeline__index,
+.project__tag,
+.achievement-item__label,
+.contact__footer p,
+.contact__socials span {
+  font-family: var(--font-mono);
+  font-size: var(--fs-mono);
+  font-weight: 400;
+  line-height: var(--lh-small);
+  letter-spacing: var(--ls-mono);
+}
+.theme-toggle { font-weight: 700; }
+.timeline__index { font-size: 13px; letter-spacing: 0; }
+
+/* Navigation */
+.nav-item,
+.topnav__link,
+.mobile-menu__item,
+.social-link,
+.contact__socials .social-link {
+  font-family: var(--font-heading);
+  font-size: var(--fs-small);
+  font-weight: 500;
+  line-height: var(--lh-small);
+  letter-spacing: var(--ls-nav);
+}
+
+/* Wordmark */
+.sidebar__name,
+.mobile-nav__logo {
+  font-family: var(--font-heading);
+  font-size: var(--fs-logo);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: var(--ls-heading);
+}
+.mobile-menu__top {
+  font-family: var(--font-heading);
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: var(--ls-heading);
+}
+
+/* Hero + section headings */
+.hero__name {
+  width: auto;
+  max-width: 100%;
+  font-family: var(--font-heading);
+  font-size: var(--fs-hero);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -.03em;
+}
+.section__title {
+  font-family: var(--font-heading);
+  font-size: var(--fs-section);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: var(--ls-heading);
+  text-wrap: balance;
+}
+
+/* Subheadings */
+.hero__tagline,
+.info-row strong,
+.skills__list li {
+  font-family: var(--font-heading);
+  font-size: var(--fs-subheading);
+  font-weight: 600;
+  line-height: 1.32;
+  letter-spacing: var(--ls-subheading);
+}
+
+/* Card titles */
+.timeline__item h3,
+.project h3,
+.achievement-item__heading {
+  font-family: var(--font-heading);
+  font-size: var(--fs-card);
+  font-weight: 700;
+  line-height: 1.35;
+  letter-spacing: var(--ls-subheading);
+}
+
+/* Buttons and inline actions */
+.btn,
+.text-link,
+.project__cta {
+  font-family: var(--font-heading);
+  font-size: var(--fs-small);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: var(--ls-nav);
+}
+
+/* Body copy */
+.hero__desc,
+.section__intro,
+.about__text,
+.experience__intro,
+.timeline__desc,
+.project__desc,
+.achievement-item__desc,
+.contact__desc {
+  font-family: var(--font-body);
+  font-size: var(--fs-body);
+  font-weight: 400;
+  line-height: var(--lh-body);
+  letter-spacing: var(--ls-body);
+}
+
+/* Contact information */
+.contact__email {
+  font-family: var(--font-body);
+  font-size: var(--fs-small);
+  font-weight: 400;
+  line-height: var(--lh-body);
+  letter-spacing: var(--ls-body);
+}
+.contact__email a {
+  font-family: var(--font-body);
+  font-size: var(--fs-contact);
+  font-weight: 400;
+  line-height: 1.3;
+  letter-spacing: -.01em;
 }
