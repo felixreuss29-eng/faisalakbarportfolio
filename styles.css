@@ -447,6 +447,35 @@ button { font: inherit; }
   line-height: 1.75;
   color: var(--muted);
 }
+.experience__photo {
+  position: absolute;
+  top: 344px;
+  left: 100px;
+  width: 410px;
+  margin: 0;
+  overflow: hidden;
+  background: var(--soft);
+  aspect-ratio: 775 / 864;
+  box-shadow: 0 18px 44px rgba(16, 16, 16, .12);
+}
+.experience__photo::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 2;
+  width: 2px;
+  height: 64px;
+  background: var(--burgundy);
+}
+.experience__photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 30%;
+  filter: saturate(.82) contrast(1.05);
+}
 .timeline {
   position: absolute;
   top: 310px;
@@ -679,6 +708,7 @@ button { font: inherit; }
   .hero, .section { padding-left: 64px; padding-right: 64px; }
   .hero__portrait { top: 104px; right: 32px; width: 120px; height: 160px; }
   .experience__intro { left: 64px; width: 240px; }
+  .experience__photo { top: 344px; left: 64px; width: 260px; }
   .timeline { left: 344px; width: calc(100% - 408px); padding-left: 48px; }
   .timeline__index { left: -32px; }
   .projects__grid { grid-template-columns: 1fr 1fr; column-gap: 40px; }
@@ -805,6 +835,7 @@ button { font: inherit; }
   .skills__list li { padding: 13px 0; font-size: 22px; }
 
   .experience__intro { position: static; width: auto; margin-top: 30px; font-size: 13px; }
+  .experience__photo { display: none; }
   .timeline { position: static; width: auto; margin-top: 40px; padding-left: 38px; border-left: 1px solid var(--line); }
   .timeline__index { left: -24px; width: 18px; font-size: 12px; }
   .timeline__item { padding-bottom: 56px; }
