@@ -12,7 +12,7 @@
   --side-dim: #6E6E6E;
   --sidebar-bg: #101010;
   --sidebar-line: #333333;
-  --display: "Lilita One", "Trebuchet MS", Arial, sans-serif;
+  --display: "Winky Rough", "Trebuchet MS", Arial, sans-serif;
   --sans: "Inter", Arial, sans-serif;
 }
 
@@ -325,7 +325,7 @@ body.menu-open { overflow: hidden; }
   margin: 0;
   font-family: var(--display);
   font-size: 52px;
-  font-weight: 400;
+  font-weight: 700;
   line-height: 1.12;
   letter-spacing: 0;
   text-wrap: balance;
@@ -362,7 +362,7 @@ body.menu-open { overflow: hidden; }
   margin: 58px 0 0;
   font-family: var(--display);
   font-size: 88px;
-  font-weight: 400;
+  font-weight: 700;
   line-height: 1.02;
   letter-spacing: 0;
 }
@@ -526,7 +526,7 @@ body.menu-open { overflow: hidden; }
 .info-row strong {
   font-family: var(--display);
   font-size: 19px;
-  font-weight: 400;
+  font-weight: 700;
   line-height: 1.3;
 }
 
@@ -598,7 +598,7 @@ body.menu-open { overflow: hidden; }
   margin: 16px 0 0;
   font-family: var(--display);
   font-size: 23px;
-  font-weight: 400;
+  font-weight: 700;
   line-height: 1.25;
 }
 .timeline__desc {
@@ -649,7 +649,7 @@ body.menu-open { overflow: hidden; }
   margin: 12px 0 0;
   font-family: var(--display);
   font-size: 26px;
-  font-weight: 400;
+  font-weight: 700;
   line-height: 1.2;
 }
 .project__desc {
@@ -705,7 +705,7 @@ body.menu-open { overflow: hidden; }
   margin: 18px 0 0;
   font-family: var(--display);
   font-size: 20px;
-  font-weight: 400;
+  font-weight: 700;
   line-height: 1.3;
   letter-spacing: 0;
   color: var(--ink);
