@@ -6,6 +6,7 @@ const menuClose = document.querySelector(".menu-close");
 const mobileMenu = document.getElementById("mobile-menu");
 const sections = Array.from(document.querySelectorAll("main section[id]"));
 const navLinks = Array.from(document.querySelectorAll("[data-nav]"));
+const navSectionMap = { skills: "about", achievements: "projects" };
 
 function setMenu(open) {
   if (!mobileMenu || !menuToggle) return;
@@ -56,8 +57,9 @@ function updateActiveNav() {
     if (section.offsetTop <= marker) current = section.id;
   }
 
+  const activeNav = navSectionMap[current] || current;
   navLinks.forEach((link) => {
-    link.classList.toggle("is-active", link.dataset.nav === current);
+    link.classList.toggle("is-active", link.dataset.nav === activeNav);
   });
   ticking = false;
 }

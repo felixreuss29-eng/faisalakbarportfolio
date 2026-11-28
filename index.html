@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400&family=Plus+Jakarta+Sans:wght@500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=14">
+  <link rel="stylesheet" href="styles.css?v=15">
 </head>
 <body>
   <!-- SIDEBAR (DESKTOP) -->
@@ -22,13 +22,11 @@
       </div>
 
       <nav class="sidebar__nav" aria-label="Bagian">
-        <a href="#home" class="nav-item is-active" data-nav="home"><span class="nav-item__line"></span>Beranda</a>
-        <a href="#about" class="nav-item" data-nav="about"><span class="nav-item__line"></span>Tentang</a>
-        <a href="#skills" class="nav-item" data-nav="skills"><span class="nav-item__line"></span>Keahlian</a>
-        <a href="#experience" class="nav-item" data-nav="experience"><span class="nav-item__line"></span>Pengalaman</a>
-        <a href="#projects" class="nav-item" data-nav="projects"><span class="nav-item__line"></span>Proyek</a>
-        <a href="#achievements" class="nav-item" data-nav="achievements"><span class="nav-item__line"></span>Penghargaan</a>
-        <a href="#contact" class="nav-item" data-nav="contact"><span class="nav-item__line"></span>Kontak</a>
+        <a href="#home" class="nav-item is-active" data-nav="home"><span class="nav-item__line"></span>Home</a>
+        <a href="#about" class="nav-item" data-nav="about"><span class="nav-item__line"></span>About</a>
+        <a href="#projects" class="nav-item" data-nav="projects"><span class="nav-item__line"></span>Projects</a>
+        <a href="#experience" class="nav-item" data-nav="experience"><span class="nav-item__line"></span>Experience</a>
+        <a href="#contact" class="nav-item" data-nav="contact"><span class="nav-item__line"></span>Contact</a>
       </nav>
 
       <div class="sidebar__bottom">
@@ -43,13 +41,11 @@
   <header class="mobile-nav" aria-label="Navigasi utama">
     <a href="#home" class="mobile-nav__logo">FAISAL AKBAR</a>
     <nav class="topnav" aria-label="Navigasi atas">
-      <a href="#home" class="topnav__link is-active" data-nav="home">Beranda</a>
-      <a href="#about" class="topnav__link" data-nav="about">Tentang</a>
-      <a href="#skills" class="topnav__link" data-nav="skills">Keahlian</a>
-      <a href="#experience" class="topnav__link" data-nav="experience">Pengalaman</a>
-      <a href="#projects" class="topnav__link" data-nav="projects">Proyek</a>
-      <a href="#achievements" class="topnav__link" data-nav="achievements">Penghargaan</a>
-      <a href="#contact" class="topnav__link" data-nav="contact">Kontak</a>
+      <a href="#home" class="topnav__link is-active" data-nav="home">Home</a>
+      <a href="#about" class="topnav__link" data-nav="about">About</a>
+      <a href="#projects" class="topnav__link" data-nav="projects">Projects</a>
+      <a href="#experience" class="topnav__link" data-nav="experience">Experience</a>
+      <a href="#contact" class="topnav__link" data-nav="contact">Contact</a>
     </nav>
     <button class="menu-toggle" type="button" aria-label="Buka menu" aria-expanded="false" aria-controls="mobile-menu">
       <span></span><span></span><span></span>
@@ -64,13 +60,11 @@
         <button class="menu-close" type="button" aria-label="Tutup menu"><span></span><span></span></button>
       </div>
       <nav class="mobile-menu__nav" aria-label="Bagian mobile">
-        <a href="#home" class="mobile-menu__item is-active" data-nav="home"><span></span>Beranda</a>
-        <a href="#about" class="mobile-menu__item" data-nav="about"><span></span>Tentang</a>
-        <a href="#skills" class="mobile-menu__item" data-nav="skills"><span></span>Keahlian</a>
-        <a href="#experience" class="mobile-menu__item" data-nav="experience"><span></span>Pengalaman</a>
-        <a href="#projects" class="mobile-menu__item" data-nav="projects"><span></span>Proyek</a>
-        <a href="#achievements" class="mobile-menu__item" data-nav="achievements"><span></span>Penghargaan</a>
-        <a href="#contact" class="mobile-menu__item" data-nav="contact"><span></span>Kontak</a>
+        <a href="#home" class="mobile-menu__item is-active" data-nav="home"><span></span>Home</a>
+        <a href="#about" class="mobile-menu__item" data-nav="about"><span></span>About</a>
+        <a href="#projects" class="mobile-menu__item" data-nav="projects"><span></span>Projects</a>
+        <a href="#experience" class="mobile-menu__item" data-nav="experience"><span></span>Experience</a>
+        <a href="#contact" class="mobile-menu__item" data-nav="contact"><span></span>Contact</a>
       </nav>
       <div class="mobile-menu__bottom">
         <a href="https://dribbble.com/felixreuss29" class="social-link" target="_blank" rel="noopener noreferrer" aria-label="Dribbble — buka profil di tab baru">Dribbble</a>
@@ -83,16 +77,19 @@
   <main class="content">
     <!-- HERO -->
     <section class="hero" id="home">
-      <div class="hero__eyebrow reveal">
-        <span class="mark" aria-hidden="true"></span>
-        <span>Halo, saya Faisal.</span>
-      </div>
-      <h1 class="hero__name reveal">FAISAL<br>AKBAR.</h1>
-      <p class="hero__tagline reveal">Membangun ide menjadi pengalaman digital yang bermakna.</p>
-      <p class="hero__desc reveal">Mahasiswa Sistem Informasi dengan minat pada teknologi, konsep digital, dan desain UI/UX. Saya suka mengurai ide, menyusun alur yang jelas, lalu mewujudkannya menjadi karya digital.</p>
-      <div class="hero__actions reveal">
-        <a href="#projects" class="btn">Lihat karya saya</a>
-        <a href="#contact" class="text-link">Hubungi saya</a>
+      <div class="hero__copy">
+        <div class="hero__eyebrow reveal">
+          <span class="mark" aria-hidden="true"></span>
+          <span>Based in Indonesia.</span>
+        </div>
+        <h1 class="hero__name reveal">Hi, I'm Faisal.</h1>
+        <p class="hero__tagline reveal">A Digital Creator &amp; Creative Thinker.</p>
+        <p class="hero__desc reveal">I'm Faisal Akbar, an Information Systems student passionate about digital design, technology, and creating meaningful digital experiences.</p>
+        <p class="hero__meta reveal">Open to Creative Opportunities.</p>
+        <div class="hero__actions reveal">
+          <a href="#projects" class="btn">Explore My Work</a>
+          <a href="#contact" class="text-link">Get in Touch</a>
+        </div>
       </div>
       <div class="hero__portrait reveal">
         <img src="assets/faisal.jpg" alt="Potret Faisal Akbar">
@@ -267,6 +264,6 @@
     </section>
   </main>
 
-  <script src="script.js?v=14"></script>
+  <script src="script.js?v=15"></script>
 </body>
 </html>
