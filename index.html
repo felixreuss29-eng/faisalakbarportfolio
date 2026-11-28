@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=5">
+  <link rel="stylesheet" href="styles.css?v=6">
 </head>
 <body>
   <!-- SIDEBAR (DESKTOP) -->
@@ -43,9 +43,18 @@
     </div>
   </aside>
 
-  <!-- MOBILE NAV -->
-  <header class="mobile-nav" aria-label="Navigasi mobile">
+  <!-- NAVIGASI ATAS -->
+  <header class="mobile-nav" aria-label="Navigasi utama">
     <a href="#home" class="mobile-nav__logo">FAISAL AKBAR</a>
+    <nav class="topnav" aria-label="Navigasi atas">
+      <a href="#home" class="topnav__link is-active" data-nav="home">BERANDA</a>
+      <a href="#about" class="topnav__link" data-nav="about">TENTANG</a>
+      <a href="#skills" class="topnav__link" data-nav="skills">KETERAMPILAN</a>
+      <a href="#experience" class="topnav__link" data-nav="experience">PENGALAMAN</a>
+      <a href="#projects" class="topnav__link" data-nav="projects">PROYEK</a>
+      <a href="#achievements" class="topnav__link" data-nav="achievements">PENGHARGAAN</a>
+      <a href="#contact" class="topnav__link" data-nav="contact">KONTAK</a>
+    </nav>
     <button class="menu-toggle" type="button" aria-label="Buka menu" aria-expanded="false" aria-controls="mobile-menu">
       <span></span><span></span><span></span>
     </button>
@@ -266,6 +275,6 @@
     </section>
   </main>
 
-  <script src="script.js?v=5"></script>
+  <script src="script.js?v=6"></script>
 </body>
 </html>
