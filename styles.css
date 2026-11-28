@@ -673,6 +673,13 @@ button { font: inherit; }
   .hero__portrait img { object-position: 50% 28%; }
 }
 
+@media (min-width: 1024px) and (max-width: 1319px) {
+  .experience__intro { width: 260px; }
+  .timeline { left: 392px; width: calc(100% - 492px); padding-left: 48px; }
+  .timeline__index { left: -32px; }
+  .skills__grid { gap: 80px; }
+}
+
 @media (max-width: 1023px) {
   .sidebar { width: 240px; }
   .content { margin-left: 240px; width: calc(100% - 240px); }
@@ -682,8 +689,17 @@ button { font: inherit; }
   .experience__intro { left: 64px; width: 240px; }
   .timeline { left: 344px; width: calc(100% - 408px); padding-left: 48px; }
   .timeline__index { left: -32px; }
-  .projects__grid { grid-template-columns: 1fr 1fr; column-gap: 40px; }
+  .section--skills { min-height: auto; }
+  .skills__grid { margin-top: 40px; grid-template-columns: 1fr; gap: 48px; }
+  .projects__grid { grid-template-columns: 1fr; }
   .preview { height: 260px; }
+}
+
+@media (max-width: 900px) {
+  .section--experience { min-height: auto; }
+  .experience__intro { position: static; width: auto; margin-top: 30px; font-size: 13px; }
+  .timeline { position: static; width: auto; margin-top: 40px; padding-left: 38px; border-left: 1px solid var(--line); }
+  .timeline__index { left: -24px; width: 18px; font-size: 12px; }
 }
 
 @media (max-width: 767px) {
