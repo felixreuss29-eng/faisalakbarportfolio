@@ -16,9 +16,6 @@
   --font-body: "Inter", Arial, sans-serif;
   --font-mono: "Space Mono", "Courier New", monospace;
 
-  --fs-hero: clamp(64px, 9.5vw, 148px);
-  --fs-hero-hello: clamp(30px, 4.2vw, 58px);
-  --fs-hero-lead: clamp(17px, 1.5vw, 20px);
   --fs-section: clamp(32px, 6vw, 44px);
   --fs-subheading: clamp(21px, 2.4vw, 26px);
   --fs-card: 20px;
@@ -317,65 +314,92 @@ body.menu-open { overflow: hidden; }
 
 /* ---------- HERO ---------- */
 .hero {
-  min-height: 900px;
-  padding: 118px 100px 0;
-  background: radial-gradient(90% 85% at 58% 42%, #343434 0%, #202020 46%, #050505 100%);
+  --hero-hello-size: clamp(38px, 4.6vw, 68px);
+  --hero-name-size: clamp(86px, 11vw, 184px);
+  --hero-portrait-w: clamp(360px, 34vw, 560px);
+  --hero-portrait-h: clamp(460px, 66vh, 700px);
+  --hero-portrait-h: clamp(460px, 66svh, 700px);
+  min-height: 100vh;
+  min-height: 100svh;
+  margin-top: -72px;
+  padding: clamp(124px, 16svh, 176px) 100px 64px;
+  background: radial-gradient(95% 90% at 58% 42%, #343434 0%, #202020 48%, #050505 100%);
 }
 
 .hero__copy {
   position: relative;
-  z-index: 2;
-  max-width: 620px;
+  z-index: 3;
+  width: min(720px, 62vw);
+  max-width: 100%;
 }
+
+.hero__eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0 0 28px;
+  font-family: var(--font-mono);
+  font-size: var(--fs-mono);
+  font-weight: 400;
+  line-height: var(--lh-small);
+  letter-spacing: var(--ls-mono);
+  text-transform: uppercase;
+  color: var(--side-muted);
+}
+.hero__eyebrow .mark { width: 32px; background: var(--accent); }
 
 .hero__name {
   margin: 0;
   font-family: var(--font-heading);
   font-weight: 700;
-  line-height: .92;
-  letter-spacing: -.045em;
+  line-height: .88;
+  letter-spacing: -.05em;
 }
 .hero__hello {
   display: block;
-  font-size: var(--fs-hero-hello);
+  font-size: var(--hero-hello-size);
   font-weight: 600;
-  letter-spacing: -.025em;
+  letter-spacing: -.03em;
 }
 .hero__name-strong {
+  position: relative;
   display: block;
-  margin-top: 8px;
-  font-size: var(--fs-hero);
-  line-height: var(--lh-hero);
-  letter-spacing: var(--ls-hero);
+  margin-top: 10px;
+  font-size: var(--hero-name-size);
+  line-height: .9;
+  letter-spacing: -.055em;
+  text-shadow: 0 10px 45px rgba(0, 0, 0, .38);
 }
 
+.hero__role {
+  margin: 26px 0 0;
+  font-family: var(--font-heading);
+  font-size: clamp(14px, 1.15vw, 17px);
+  font-weight: 600;
+  line-height: 1.45;
+  letter-spacing: .005em;
+  color: var(--ink);
+}
 .hero__desc {
-  margin: 24px 0 0;
-  max-width: 620px;
-  font-size: var(--fs-hero-lead);
-  line-height: 1.6;
+  margin: 12px 0 0;
+  max-width: 520px;
+  font-size: clamp(15px, 1.1vw, 17px);
+  line-height: 1.65;
   color: var(--muted);
 }
 
-.hero__meta {
-  margin: 18px 0 0;
-  font-size: var(--fs-mono);
-  line-height: var(--lh-small);
-  color: var(--side-muted);
-}
-.hero__meta span { margin: 0 6px; color: var(--accent); }
-
 .hero__actions {
-  margin-top: 34px;
+  margin-top: 32px;
   display: flex;
   align-items: center;
-  gap: 28px;
+  gap: 16px;
 }
 
-.hero__copy .hero__name.reveal { transition-delay: .02s; }
-.hero__copy .hero__desc.reveal { transition-delay: .08s; }
-.hero__copy .hero__meta.reveal { transition-delay: .14s; }
-.hero__copy .hero__actions.reveal { transition-delay: .20s; }
+.hero__copy .hero__eyebrow.reveal { transition-delay: .02s; }
+.hero__copy .hero__name.reveal { transition-delay: .06s; }
+.hero__copy .hero__role.reveal { transition-delay: .10s; }
+.hero__copy .hero__desc.reveal { transition-delay: .14s; }
+.hero__copy .hero__actions.reveal { transition-delay: .18s; }
 
 .btn {
   display: inline-flex;
@@ -413,15 +437,30 @@ body.menu-open { overflow: hidden; }
 
 .text-link:hover { color: var(--accent); border-color: var(--accent); }
 
+/* Hero actions stay scoped so the contact section keeps its original button. */
+.hero .btn { min-width: 190px; }
+.hero .text-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 50px;
+  padding: 0 26px;
+  border: 1px solid rgba(244, 244, 241, .38);
+}
+.hero .text-link:hover { color: var(--accent); border-color: var(--accent); }
+
 .hero__portrait {
+  --portrait-shift: -48%;
   position: absolute;
-  top: 176px;
-  right: 100px;
-  width: 320px;
-  height: 420px;
+  z-index: 1;
+  left: clamp(560px, 52vw, 920px);
+  top: 50%;
+  transform: translateY(var(--portrait-shift));
+  width: var(--hero-portrait-w);
+  height: var(--hero-portrait-h);
   background: var(--soft);
   overflow: hidden;
-  box-shadow: 0 18px 48px rgba(0, 0, 0, .55);
+  box-shadow: 0 32px 90px rgba(0, 0, 0, .55);
 }
 
 .hero__portrait::after {
@@ -430,8 +469,10 @@ body.menu-open { overflow: hidden; }
   inset: 0;
   z-index: 1;
   pointer-events: none;
-  background: linear-gradient(180deg, rgba(255, 255, 255, .03) 0%, rgba(0, 0, 0, .32) 100%);
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .10);
+  background:
+    linear-gradient(90deg, rgba(0, 0, 0, .58) 0%, rgba(0, 0, 0, .12) 44%, rgba(0, 0, 0, .34) 100%),
+    linear-gradient(180deg, rgba(255, 255, 255, .03) 0%, rgba(0, 0, 0, .28) 100%);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .12);
 }
 
 .hero__portrait img {
@@ -442,27 +483,28 @@ body.menu-open { overflow: hidden; }
   object-fit: cover;
   object-position: 50% 28%;
   display: block;
-  filter: saturate(.82) contrast(1.06) brightness(1);
+  filter: saturate(.78) contrast(1.08) brightness(.92);
 }
 
 .hero__portrait i {
   position: absolute;
-  left: 20px;
-  top: 20px;
+  left: 24px;
+  top: 24px;
   z-index: 3;
-  width: 1px;
-  height: 40px;
+  width: 2px;
+  height: 56px;
   background: var(--accent);
 }
 
 .hero__count {
   position: absolute;
+  z-index: 2;
   right: 100px;
-  bottom: 52px;
+  bottom: 38px;
   font-size: var(--fs-mono);
   font-weight: 400;
   letter-spacing: var(--ls-mono);
-  color: var(--muted);
+  color: var(--side-muted);
 }
 .hero::after {
   content: "";
@@ -776,46 +818,49 @@ body.menu-open { overflow: hidden; }
 }
 .js .reveal.is-visible { opacity: 1; transform: none; }
 
-/* Foto hero muncul dengan reveal halus dari bawah. */
+/* Foto hero muncul dengan reveal halus tanpa merusak posisi tengah. */
 .js .hero__portrait.reveal {
   clip-path: inset(0 0 100% 0);
+  transform: translateY(calc(var(--portrait-shift) + 18px));
   transition: opacity .8s ease, transform .8s ease, clip-path .9s cubic-bezier(.2, .7, .2, 1);
 }
-.js .hero__portrait.reveal.is-visible { clip-path: inset(0 0 0 0); }
+.js .hero__portrait.reveal.is-visible {
+  clip-path: inset(0 0 0 0);
+  transform: translateY(var(--portrait-shift));
+}
 
 /* ---------- RESPONSIVE ---------- */
 @media (max-width: 1279px) {
-  .hero { min-height: 880px; }
+  .hero { padding-left: 64px; padding-right: 64px; }
+  .hero__copy { width: min(620px, 58vw); }
   .hero__portrait {
-    top: 120px;
+    left: auto;
     right: 40px;
-    width: 180px;
-    height: 240px;
-    box-shadow: 0 16px 40px rgba(0, 0, 0, .55);
+    width: clamp(300px, 36vw, 420px);
+    height: clamp(400px, 60vh, 560px);
+    height: clamp(400px, 60svh, 560px);
+    box-shadow: 0 24px 70px rgba(0, 0, 0, .55);
   }
-  .hero__portrait i { left: 16px; top: 16px; height: 34px; }
-  .hero__portrait img { object-position: 50% 28%; }
+  .hero__portrait i { left: 18px; top: 18px; height: 44px; }
+  .hero__count { right: 64px; }
 }
 
-/* Hero portrait: diperbesar dan dirapatkan ke teks pada layar laptop/desktop. */
+/* Desktop: portrait kembali ke tengah kanan dengan skala penuh. */
 @media (min-width: 1200px) {
   .hero { padding-left: max(100px, calc((100% - 1120px) / 2)); }
-  .hero__desc { max-width: 600px; }
+  .hero__copy { width: min(720px, 62vw); }
   .hero__portrait {
-    left: calc(50% + 140px);
+    left: clamp(560px, 52vw, 940px);
     right: auto;
-    width: 340px;
-    height: 450px;
+    width: var(--hero-portrait-w);
+    height: var(--hero-portrait-h);
+    transform: translateY(var(--portrait-shift));
   }
 }
 
 @media (min-width: 1600px) {
-  .hero__desc { max-width: 660px; }
-  .hero__portrait {
-    left: calc(50% + 150px);
-    width: 380px;
-    height: 500px;
-  }
+  .hero__desc { max-width: 560px; }
+  .hero__portrait { left: clamp(760px, 52vw, 940px); }
 }
 
 @media (min-width: 1024px) and (max-width: 1319px) {
@@ -830,8 +875,16 @@ body.menu-open { overflow: hidden; }
   .content { margin-left: 0; width: 100%; }
   .section::before, .section--achievements::after, .contact__footer { left: 64px; right: 64px; }
   .hero, .section { padding-left: 64px; padding-right: 64px; }
-  .hero__copy { max-width: calc(100% - 220px); }
-  .hero__portrait { top: 104px; right: 32px; width: 180px; height: 240px; }
+  .hero__copy { width: min(560px, calc(100% - 360px)); }
+  .hero__portrait {
+    top: 50%;
+    right: 32px;
+    width: clamp(280px, 38vw, 380px);
+    height: clamp(360px, 58vh, 500px);
+    height: clamp(360px, 58svh, 500px);
+    --portrait-shift: -46%;
+    transform: translateY(var(--portrait-shift));
+  }
   .experience__intro { left: 64px; width: 240px; }
   .timeline { left: 344px; right: 64px; width: auto; padding-left: 48px; }
   .timeline__index { left: -32px; }
@@ -939,26 +992,32 @@ body.menu-open { overflow: hidden; }
   .section::before, .section--achievements::after, .contact__footer { left: 24px; right: 24px; }
 
   .hero {
-    min-height: 0;
-    padding: 52px 24px 64px;
+    min-height: 100vh;
+    min-height: 100svh;
+    padding: 118px 24px 64px;
   }
-  .hero__copy { max-width: 100%; }
-  .hero__desc { margin-top: 20px; }
-  .hero__meta { margin-top: 14px; }
-  .hero__actions { margin-top: 28px; flex-direction: column; align-items: stretch; gap: 22px; }
-  .btn { width: 100%; height: 48px; }
-  .text-link { align-self: flex-start; }
+  .hero__copy { width: 100%; }
+  .hero__eyebrow { margin-bottom: 22px; }
+  .hero__name-strong { margin-top: 8px; }
+  .hero__role { margin-top: 22px; }
+  .hero__desc { margin-top: 10px; }
+  .hero__actions { margin-top: 28px; flex-direction: column; align-items: stretch; gap: 14px; }
+  .hero .btn { width: 100%; min-width: 0; height: 50px; }
+  .hero .text-link { width: 100%; height: 50px; }
   .hero__portrait {
+    --portrait-shift: 0%;
     position: relative;
     top: auto;
+    left: auto;
     right: auto;
+    transform: translateY(var(--portrait-shift));
     width: 100%;
-    max-width: 320px;
-    height: clamp(300px, 92vw, 380px);
-    margin: 38px 0 0;
-    box-shadow: 0 14px 34px rgba(0, 0, 0, .55);
+    max-width: 420px;
+    height: clamp(340px, 105vw, 480px);
+    margin: 40px auto 0;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, .55);
   }
-  .hero__portrait i { left: 18px; top: 18px; height: 32px; }
+  .hero__portrait i { left: 18px; top: 18px; height: 40px; }
   .hero__portrait img { object-position: 50% 28%; }
   .hero__count { right: 24px; bottom: 28px; }
   .hero::after { left: 24px; right: 24px; }
@@ -1049,7 +1108,6 @@ p {
 .sidebar__subtitle,
 .sidebar__copy,
 .hero__count,
-.hero__meta,
 .section__index,
 .info-row span,
 .skills__label,
