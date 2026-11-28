@@ -1,262 +1,58 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="id">
 <head>
   <meta charset="UTF-8">
-  <meta name="color-scheme" content="dark">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Portfolio editorial Faisal Akbar — mahasiswa Sistem Informasi, pengembangan web, dan desain digital.">
-  <title>Faisal Akbar — Portfolio Pribadi</title>
+  <meta name="theme-color" content="#424346">
+  <meta name="description" content="Faisal Akbar — Digital Creator & Web Designer.">
+  <title>Faisal Akbar — Portfolio</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400&family=Plus+Jakarta+Sans:wght@500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=19">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <!-- SIDEBAR (DESKTOP) -->
-  <aside class="sidebar" aria-label="Navigasi utama">
-    <div class="sidebar__inner">
-      <div class="sidebar__top">
-        <span class="mark" aria-hidden="true"></span>
-        <p class="sidebar__name">FAISAL<br>AKBAR</p>
-        <p class="sidebar__subtitle">Mahasiswa<br>Sistem Informasi</p>
-      </div>
-
-      <nav class="sidebar__nav" aria-label="Bagian">
-        <a href="#home" class="nav-item is-active" data-nav="home"><span class="nav-item__line"></span>Home</a>
-        <a href="#about" class="nav-item" data-nav="about"><span class="nav-item__line"></span>About</a>
-        <a href="#projects" class="nav-item" data-nav="projects"><span class="nav-item__line"></span>Projects</a>
-        <a href="#experience" class="nav-item" data-nav="experience"><span class="nav-item__line"></span>Experience</a>
-        <a href="#contact" class="nav-item" data-nav="contact"><span class="nav-item__line"></span>Contact</a>
+  <main class="hero" id="home">
+    <header class="topbar">
+      <a class="brand" href="#home" aria-label="Faisal Akbar, home">FAISAL AKBAR<span>.</span></a>
+      <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false">
+        <span></span><span></span>
+      </button>
+      <nav class="nav" aria-label="Main navigation">
+        <a href="#work">Work</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
       </nav>
+    </header>
 
-      <div class="sidebar__bottom">
-        <a href="https://dribbble.com/felixreuss29" class="social-link" target="_blank" rel="noopener noreferrer" aria-label="Dribbble — buka profil di tab baru">Dribbble</a>
-        <a href="https://www.instagram.com/faisalakbar0423/" class="social-link" target="_blank" rel="noopener noreferrer" aria-label="Instagram — buka profil di tab baru">Instagram</a>
-        <p class="sidebar__copy">Hak Cipta © 2026<br>Faisal Akbar.</p>
-      </div>
+    <div class="location-note">
+      <span class="rule"></span>
+      <p>Based in<br>Indonesia</p>
     </div>
-  </aside>
 
-  <!-- NAVIGASI ATAS -->
-  <header class="mobile-nav" aria-label="Navigasi utama">
-    <a href="#home" class="mobile-nav__logo">FAISAL AKBAR</a>
-    <nav class="topnav" aria-label="Navigasi atas">
-      <a href="#home" class="topnav__link is-active" data-nav="home">Home</a>
-      <a href="#about" class="topnav__link" data-nav="about">About</a>
-      <a href="#projects" class="topnav__link" data-nav="projects">Projects</a>
-      <a href="#contact" class="topnav__link" data-nav="contact">Contact</a>
-    </nav>
-    <button class="menu-toggle" type="button" aria-label="Buka menu" aria-expanded="false" aria-controls="mobile-menu">
-      <span></span><span></span><span></span>
-    </button>
-  </header>
-
-  <!-- MOBILE MENU OVERLAY -->
-  <div class="mobile-menu" id="mobile-menu" aria-hidden="true">
-    <div class="mobile-menu__inner">
-      <div class="mobile-menu__top">
-        <span>FAISAL AKBAR</span>
-        <button class="menu-close" type="button" aria-label="Tutup menu"><span></span><span></span></button>
-      </div>
-      <nav class="mobile-menu__nav" aria-label="Bagian mobile">
-        <a href="#home" class="mobile-menu__item is-active" data-nav="home"><span></span>Home</a>
-        <a href="#about" class="mobile-menu__item" data-nav="about"><span></span>About</a>
-        <a href="#projects" class="mobile-menu__item" data-nav="projects"><span></span>Projects</a>
-        <a href="#experience" class="mobile-menu__item" data-nav="experience"><span></span>Experience</a>
-        <a href="#contact" class="mobile-menu__item" data-nav="contact"><span></span>Contact</a>
-      </nav>
-      <div class="mobile-menu__bottom">
-        <a href="https://dribbble.com/felixreuss29" class="social-link" target="_blank" rel="noopener noreferrer" aria-label="Dribbble — buka profil di tab baru">Dribbble</a>
-        <a href="https://www.instagram.com/faisalakbar0423/" class="social-link" target="_blank" rel="noopener noreferrer" aria-label="Instagram — buka profil di tab baru">Instagram</a>
-        <p class="sidebar__copy">Hak Cipta © 2026<br>Faisal Akbar.</p>
-      </div>
+    <div class="role-note">
+      <span class="arrow" aria-hidden="true">↘</span>
+      <p>Digital<br>Creator &amp; Web Designer</p>
     </div>
-  </div>
 
-  <main class="content">
-    <!-- HERO -->
-    <section class="hero" id="home">
-      <div class="hero__portrait reveal">
-        <img src="assets/faisal.jpg" alt="Potret Faisal Akbar">
-      </div>
-      <div class="hero__copy">
-        <h1 class="hero__name reveal"><span class="hero__hello">Halo, saya</span> <span class="hero__name-strong">Faisal,</span></h1>
-        <p class="hero__role reveal">Mahasiswa Sistem Informasi</p>
-        <p class="hero__desc reveal">Membangun ide menjadi pengalaman digital yang bermakna.</p>
-        <div class="hero__actions reveal">
-          <a href="#projects" class="btn hero__btn">Explore My Work</a>
-          <a href="#contact" class="text-link hero__link">Contact Me</a>
-        </div>
-      </div>
-      <span class="hero__count">01 / 06</span>
-    </section>
+    <div class="portrait-wrap" aria-label="Portrait of Faisal Akbar">
+      <img class="portrait" src="assets/faisal-portrait.jpg" alt="Faisal Akbar wearing glasses and a light patterned shirt">
+    </div>
 
-    <!-- ABOUT -->
-    <section class="section section--about" id="about">
-      <p class="section__index reveal">01 / TENTANG</p>
-      <h2 class="section__title reveal">Tentang saya</h2>
-      <div class="about__grid">
-        <p class="about__text reveal">Saya Faisal Akbar, mahasiswa Sistem Informasi di Antar Bangsa Jakarta, berasal dari Riau. Saya tertarik pada konsep digital, desain UI/UX, dan pengembangan web—dari memahami kebutuhan pengguna, menyusun struktur dan alur fitur, sampai mewujudkannya menjadi karya. AI saya pakai sebagai alat bantu dalam proses desain dan pengembangan, bukan pengganti proses berpikir.</p>
-        <div class="about__info reveal">
-          <div class="info-row"><span>ASAL</span><strong>Riau</strong></div>
-          <div class="info-row"><span>PENDIDIKAN</span><strong>Antar Bangsa Jakarta</strong></div>
-          <div class="info-row"><span>JURUSAN</span><strong>Sistem Informasi</strong></div>
-          <div class="info-row"><span>KETERTARIKAN</span><strong>Teknologi · Web · Desain Digital</strong></div>
-        </div>
-      </div>
-    </section>
+    <h1 class="hero-name" aria-label="Faisal Akbar">
+      <span>FAISAL AKBAR</span>
+    </h1>
 
-    <!-- SKILLS -->
-    <section class="section section--skills" id="skills">
-      <p class="section__index reveal">02 / KEAHLIAN</p>
-      <h2 class="section__title reveal">Keahlian saya</h2>
-      <div class="skills__grid">
-        <div class="skills__group reveal">
-          <p class="skills__label">KETERAMPILAN TEKNIS</p>
-          <ul class="skills__list">
-            <li>Perancangan Konsep Digital</li><li>UI/UX Design &amp; Design Ideation</li><li>AI-Assisted Design</li><li>Microsoft Word</li>
-          </ul>
-        </div>
-        <div class="skills__group reveal">
-          <p class="skills__label">KEMAMPUAN PRIBADI</p>
-          <ul class="skills__list">
-            <li>Kepemimpinan</li><li>Kolaborasi Tim</li><li>Pemecahan Masalah</li><li>Manajemen Waktu</li>
-          </ul>
-        </div>
-      </div>
-    </section>
+    <p class="intro-note">Exploring technology, digital design,<br>and meaningful web experiences.</p>
 
-    <!-- EXPERIENCE -->
-    <section class="section section--experience" id="experience">
-      <p class="section__index reveal">03 / PENGALAMAN</p>
-      <h2 class="section__title reveal">Peran &amp; organisasi</h2>
-      <p class="experience__intro reveal">Selama kuliah, saya terlibat di beberapa organisasi. Tiga peran di bawah ini merangkum perjalanan itu—dari sekretariat hingga kepemimpinan kampus.</p>
-      <div class="timeline reveal">
-        <article class="timeline__item">
-          <span class="timeline__index" aria-hidden="true">I</span>
-          <p class="timeline__meta">ORGANISASI KEPEMUDAAN</p>
-          <h3>Sekretaris GMPRI – Riau</h3>
-          <p class="timeline__desc">Menangani kesekretariatan Mahasiswa GMPRI (Gerakan Pemuda Mahasiswa Riau di Jakarta) dan mendukung koordinasi kegiatan organisasi.</p>
-        </article>
-        <article class="timeline__item">
-          <span class="timeline__index" aria-hidden="true">II</span>
-          <p class="timeline__meta">KEPEMIMPINAN KAMPUS</p>
-          <h3>Wakil Presiden BEM Antar Bangsa Kabinet Suarasa</h3>
-          <p class="timeline__desc">Mendampingi pimpinan BEM, menyelaraskan program kerja, dan membantu pelaksanaan kegiatan kemahasiswaan periode 2025-2026.</p>
-        </article>
-        <article class="timeline__item">
-          <span class="timeline__index" aria-hidden="true">III</span>
-          <p class="timeline__meta">ORGANISASI MAHASISWA</p>
-          <h3>Departemen Agama IPeMaRohil Jakarta</h3>
-          <p class="timeline__desc">Mendukung kegiatan keagamaan serta organisasi mahasiswa dan pemuda Rokan Hilir di Jakarta.</p>
-        </article>
-      </div>
-    </section>
+    <a class="scroll-cue" href="#work">
+      <span>Scroll to explore</span>
+      <span class="mouse" aria-hidden="true"><i></i></span>
+    </a>
 
-    <!-- PROJECTS -->
-    <section class="section section--projects" id="projects">
-      <p class="section__index reveal">04 / PROYEK UNGGULAN</p>
-      <h2 class="section__title reveal">Karya digital</h2>
-
-      <div class="projects__grid">
-        <article class="project reveal">
-          <a class="project__link" href="https://faisalnews.web.id/" target="_blank" rel="noopener noreferrer" aria-label="Buka faisalnews.web.id di tab baru">
-            <div class="preview preview--image">
-              <img src="assets/faisalnews-web.png" alt="Tampilan website faisalnews.web.id" loading="lazy">
-            </div>
-            <p class="project__tag">01 / PROYEK UNGGULAN</p>
-            <h3>faisalnews.web.id</h3>
-            <p class="project__desc">Platform berita digital dan informasi terkini.</p>
-            <span class="project__cta">Buka website <span aria-hidden="true">↗</span></span>
-          </a>
-        </article>
-      </div>
-    </section>
-
-    <!-- ACHIEVEMENTS -->
-    <section class="section section--achievements" id="achievements">
-      <p class="section__index reveal">05 / PENGHARGAAN</p>
-      <h2 class="section__title reveal">Penghargaan</h2>
-
-      <div class="achievement__list">
-        <article class="achievement-item reveal">
-          <p class="achievement-item__label">Juara 1</p>
-          <h3 class="achievement-item__heading">Lomba pidato atau ceramah agama</h3>
-          <p class="achievement-item__desc">Podium Sekolah Ponpes Dar Aswaja, Rokan Hilir, Riau.</p>
-        </article>
-
-        <article class="achievement-item reveal">
-          <p class="achievement-item__label">General English for Adults</p>
-          <h3 class="achievement-item__heading">Lembaga Bahasa LIA</h3>
-          <p class="achievement-item__desc">Program Bahasa Inggris tingkat dasar untuk dewasa (Elementary Levels).</p>
-        </article>
-
-        <article class="achievement-item reveal">
-          <p class="achievement-item__label">Workshop</p>
-          <h3 class="achievement-item__heading">Mastering Web Design<br>Basic to Best Practices</h3>
-          <p class="achievement-item__desc">Workshop desain web di Aula STMIK Antar Bangsa, 1 Februari 2025.</p>
-        </article>
-
-        <article class="achievement-item reveal">
-          <p class="achievement-item__label">Seminar Internasional</p>
-          <h3 class="achievement-item__heading">Digital Transformation for Sustainable Development<br>International Seminar</h3>
-          <p class="achievement-item__desc">Seminar internasional tentang transformasi digital dalam perspektif komunikasi Islam, ekonomi, hukum, dan pendidikan global.</p>
-        </article>
-
-        <article class="achievement-item reveal">
-          <p class="achievement-item__label">Pengabdian Masyarakat</p>
-          <h3 class="achievement-item__heading">Digital Skills for Students<br>Tim Pendukung Kegiatan Pengabdian Masyarakat</h3>
-          <p class="achievement-item__desc">Program penguatan keterampilan digital siswa melalui media pembelajaran interaktif berbasis Microsoft PowerPoint, 28 Januari 2026.</p>
-        </article>
-
-        <article class="achievement-item reveal">
-          <p class="achievement-item__label">Seminar Karier</p>
-          <h3 class="achievement-item__heading">IT Career Development<br>Membangun Karier IT yang Sukses di Era Digital</h3>
-          <p class="achievement-item__desc">Seminar karier yang diselenggarakan STMIK Antar Bangsa, 21 Juni 2025.</p>
-        </article>
-
-        <article class="achievement-item reveal">
-          <p class="achievement-item__label">Pelatihan Relawan</p>
-          <h3 class="achievement-item__heading">Disaster Preparedness Volunteer Training<br>Laznas PPPA Daarul Qur'an</h3>
-          <p class="achievement-item__desc">Pelatihan relawan siaga bencana, 28–29 Desember 2024 di Bogor, Jawa Barat.</p>
-        </article>
-
-        <article class="achievement-item reveal">
-          <p class="achievement-item__label">Pelatihan Kepemimpinan</p>
-          <h3 class="achievement-item__heading">Abang Camp Batch 4<br>Membangun Kepemimpinan Melalui Tantangan</h3>
-          <p class="achievement-item__desc">Abang Camp Batch 4 yang diselenggarakan STMIK Antar Bangsa, 4–6 Oktober 2024 di Karawang.</p>
-        </article>
-
-        <article class="achievement-item reveal">
-          <p class="achievement-item__label">Ijazah Keilmuan</p>
-          <h3 class="achievement-item__heading">Al-Kharidah Al-Bahiyyah<br>Dar al-Fatwa – Dewan Islam Tertinggi Australia</h3>
-          <p class="achievement-item__desc">Ijazah keilmuan atas kegiatan menyimak dan mempelajari kitab Al-Kharidah Al-Bahiyyah karya Syekh Ahmad bin Muhammad Ad-Dardir, disertai hadis Musalsal bil Mahabbah.</p>
-        </article>
-      </div>
-    </section>
-
-    <!-- CONTACT -->
-    <section class="section section--contact" id="contact">
-      <p class="section__index reveal">06 / KONTAK</p>
-      <h2 class="section__title reveal">Mari terhubung dan berkolaborasi.</h2>
-      <p class="contact__desc reveal">Punya ide proyek atau ingin berkolaborasi? Saya senang mendiskusikannya lewat email.</p>
-      <p class="contact__email reveal"><a href="mailto:felixreuss29@gmail.com">felixreuss29@gmail.com</a></p>
-      <div class="contact__actions reveal">
-        <a href="mailto:felixreuss29@gmail.com" class="btn" title="Kirim email ke felixreuss29@gmail.com">Kirim email</a>
-        <a href="mailto:felixreuss29@gmail.com" class="text-link" aria-label="Kirim email ke felixreuss29@gmail.com">Hubungi saya</a>
-      </div>
-      <div class="contact__socials reveal">
-        <a href="https://dribbble.com/felixreuss29" class="social-link" target="_blank" rel="noopener noreferrer" aria-label="Dribbble — buka profil di tab baru">Dribbble</a>
-        <span>/</span>
-        <a href="https://www.instagram.com/faisalakbar0423/" class="social-link" target="_blank" rel="noopener noreferrer" aria-label="Instagram — buka profil di tab baru">Instagram</a>
-      </div>
-      <div class="contact__footer">
-        <span></span>
-        <p>© 2026 Faisal Akbar. Seluruh hak dilindungi.</p>
-      </div>
-    </section>
+    <div class="bottom-fade" aria-hidden="true"></div>
   </main>
 
-  <script src="script.js?v=19"></script>
+  <script src="script.js"></script>
 </body>
 </html>
