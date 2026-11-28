@@ -12,7 +12,7 @@
   --side-dim: #6E6E6E;
   --sidebar-bg: #101010;
   --sidebar-line: #333333;
-  --serif: "Instrument Serif", Georgia, serif;
+  --display: "Lilita One", "Trebuchet MS", Arial, sans-serif;
   --sans: "Inter", Arial, sans-serif;
 }
 
@@ -79,10 +79,10 @@ button { font: inherit; }
 
 .sidebar__name {
   margin: 0;
-  font-family: var(--serif);
-  font-size: 34px;
-  line-height: .96;
-  letter-spacing: -1.2px;
+  font-family: var(--display);
+  font-size: 30px;
+  line-height: 1;
+  letter-spacing: 0;
   color: var(--white);
 }
 
@@ -211,9 +211,9 @@ button { font: inherit; }
 .topnav__link:hover,
 .topnav__link.is-active { color: var(--white); }
 .mobile-nav__logo {
-  font-family: var(--serif);
-  font-size: 18px;
-  letter-spacing: -.4px;
+  font-family: var(--display);
+  font-size: 16px;
+  letter-spacing: 0;
   color: var(--white);
 }
 .menu-toggle {
@@ -253,8 +253,8 @@ button { font: inherit; }
   display: flex;
   align-items: center;
   justify-content: space-between;
-  font-family: var(--serif);
-  font-size: 20px;
+  font-family: var(--display);
+  font-size: 18px;
   color: var(--white);
 }
 .menu-close { position: relative; width: 30px; height: 30px; border: 0; background: transparent; cursor: pointer; }
@@ -315,11 +315,11 @@ body.menu-open { overflow: hidden; }
 
 .section__title {
   margin: 0;
-  font-family: var(--serif);
-  font-size: 64px;
+  font-family: var(--display);
+  font-size: 52px;
   font-weight: 400;
-  line-height: 1.06;
-  letter-spacing: -.6px;
+  line-height: 1.12;
+  letter-spacing: 0;
   text-wrap: balance;
 }
 
@@ -352,20 +352,21 @@ body.menu-open { overflow: hidden; }
 
 .hero__name {
   margin: 58px 0 0;
-  font-family: var(--serif);
-  font-size: 96px;
+  font-family: var(--display);
+  font-size: 88px;
   font-weight: 400;
-  line-height: .92;
-  letter-spacing: -2px;
+  line-height: 1.02;
+  letter-spacing: 0;
 }
 
 .hero__tagline {
-  margin: 56px 0 0;
+  margin: 48px 0 0;
   max-width: 540px;
-  font-family: var(--serif);
-  font-size: 36px;
-  line-height: 1.18;
-  letter-spacing: -.4px;
+  font-family: var(--sans);
+  font-size: 24px;
+  font-weight: 500;
+  line-height: 1.45;
+  letter-spacing: -.2px;
   text-wrap: balance;
 }
 
@@ -515,10 +516,10 @@ body.menu-open { overflow: hidden; }
   color: var(--burgundy);
 }
 .info-row strong {
-  font-family: var(--serif);
-  font-size: 22px;
+  font-family: var(--display);
+  font-size: 19px;
   font-weight: 400;
-  line-height: 1.25;
+  line-height: 1.3;
 }
 
 /* ---------- SKILLS ---------- */
@@ -540,8 +541,9 @@ body.menu-open { overflow: hidden; }
 .skills__list li {
   padding: 16px 0;
   border-bottom: 1px solid var(--line-soft);
-  font-family: var(--serif);
-  font-size: 24px;
+  font-family: var(--display);
+  font-size: 21px;
+  line-height: 1.3;
 }
 
 /* ---------- EXPERIENCE ---------- */
@@ -571,10 +573,10 @@ body.menu-open { overflow: hidden; }
   left: -56px;
   top: 0;
   width: 30px;
-  font-family: var(--serif);
-  font-size: 14px;
+  font-family: var(--display);
+  font-size: 16px;
   line-height: 1;
-  letter-spacing: 1px;
+  letter-spacing: 0;
   color: var(--burgundy);
 }
 .timeline__meta {
@@ -586,10 +588,10 @@ body.menu-open { overflow: hidden; }
 }
 .timeline__item h3 {
   margin: 16px 0 0;
-  font-family: var(--serif);
-  font-size: 26px;
+  font-family: var(--display);
+  font-size: 23px;
   font-weight: 400;
-  line-height: 1.15;
+  line-height: 1.25;
 }
 .timeline__desc {
   margin: 14px 0 0;
@@ -637,10 +639,10 @@ body.menu-open { overflow: hidden; }
 }
 .project h3 {
   margin: 12px 0 0;
-  font-family: var(--serif);
-  font-size: 28px;
+  font-family: var(--display);
+  font-size: 26px;
   font-weight: 400;
-  line-height: 1.15;
+  line-height: 1.2;
 }
 .project__desc {
   margin: 10px 0 0;
@@ -693,11 +695,11 @@ body.menu-open { overflow: hidden; }
 }
 .achievement-item__heading {
   margin: 18px 0 0;
-  font-family: var(--serif);
-  font-size: 22px;
+  font-family: var(--display);
+  font-size: 20px;
   font-weight: 400;
-  line-height: 1.2;
-  letter-spacing: -.4px;
+  line-height: 1.3;
+  letter-spacing: 0;
   color: var(--ink);
 }
 .achievement-item__desc {
@@ -743,10 +745,10 @@ body.menu-open { overflow: hidden; }
 .contact__email a {
   display: inline-block;
   margin-top: 10px;
-  font-family: var(--serif);
-  font-size: 28px;
-  font-weight: 400;
-  letter-spacing: 0;
+  font-family: var(--sans);
+  font-size: 24px;
+  font-weight: 600;
+  letter-spacing: -.3px;
   text-transform: none;
   color: var(--ink);
   text-decoration: none;
@@ -872,9 +874,9 @@ body.menu-open { overflow: hidden; }
     z-index: 60;
   }
   .mobile-nav__logo {
-    font-family: var(--serif);
-    font-size: 18px;
-    letter-spacing: -.4px;
+    font-family: var(--display);
+    font-size: 16px;
+    letter-spacing: 0;
     color: var(--white);
   }
   .menu-toggle {
@@ -914,8 +916,8 @@ body.menu-open { overflow: hidden; }
     display: flex;
     align-items: center;
     justify-content: space-between;
-    font-family: var(--serif);
-    font-size: 20px;
+    font-family: var(--display);
+    font-size: 18px;
     color: var(--white);
   }
   .menu-close { position: relative; width: 30px; height: 30px; border: 0; background: transparent; cursor: pointer; }
@@ -948,8 +950,8 @@ body.menu-open { overflow: hidden; }
   }
   .hero__eyebrow { margin-left: 34px; gap: 16px; font-size: 9px; letter-spacing: 1.2px; }
   .hero__eyebrow .mark { width: 24px; }
-  .hero__name { margin-top: 46px; font-size: 46px; line-height: .94; letter-spacing: -.8px; width: 190px; }
-  .hero__tagline { margin-top: 88px; max-width: 342px; font-size: 32px; line-height: 1.16; letter-spacing: -.4px; }
+  .hero__name { margin-top: 46px; font-size: 44px; line-height: 1.02; letter-spacing: 0; width: 200px; }
+  .hero__tagline { margin-top: 88px; max-width: 342px; font-size: 21px; font-weight: 500; line-height: 1.45; letter-spacing: -.2px; }
   .hero__desc { margin-top: 30px; font-size: 15px; line-height: 1.75; }
   .hero__actions { margin-top: 44px; flex-direction: column; align-items: stretch; gap: 24px; }
   .btn { width: 100%; height: 50px; font-size: 10px; }
@@ -962,40 +964,41 @@ body.menu-open { overflow: hidden; }
 
   .section { padding: 52px 24px 64px !important; }
   .section__index { margin-bottom: 42px; font-size: 9px; letter-spacing: 1.2px; }
-  .section__title { font-size: 46px; letter-spacing: -.4px; }
+  .section__title { font-size: 38px; letter-spacing: 0; line-height: 1.15; }
   .section__intro { margin-top: 26px; font-size: 13px; }
 
   .about__grid { margin-top: 30px; grid-template-columns: 1fr; gap: 40px; }
   .about__text { font-size: 15px; line-height: 1.8; }
   .info-row { gap: 8px; padding: 18px 0; }
-  .info-row strong { font-size: 20px; }
+  .info-row strong { font-size: 18px; }
 
   .skills__grid { margin-top: 30px; grid-template-columns: 1fr; gap: 44px; }
   .skills__label { margin-bottom: 24px; font-size: 9px; }
-  .skills__list li { padding: 13px 0; font-size: 22px; }
+  .skills__list li { padding: 13px 0; font-size: 19px; }
 
   .experience__intro { position: static; width: auto; margin-top: 30px; font-size: 13px; }
   .timeline { position: static; width: auto; margin-top: 40px; padding-left: 38px; border-left: 1px solid var(--line); }
-  .timeline__index { left: -24px; width: 18px; font-size: 12px; }
+  .timeline__index { left: -24px; width: 18px; font-size: 14px; }
   .timeline__item { padding-bottom: 56px; }
-  .timeline__item h3 { font-size: 21px; }
+  .timeline__item h3 { font-size: 20px; }
   .timeline__desc { max-width: none; font-size: 12px; }
 
   .projects__grid { margin-top: 26px; grid-template-columns: 1fr; row-gap: 60px; }
   .preview { height: 220px; }
   .project__tag { margin-top: 20px; font-size: 9px; }
-  .project h3 { font-size: 24px; }
+  .project h3 { font-size: 22px; }
   .project__desc { font-size: 13px; }
 
   .preview.preview--image { aspect-ratio: 1621 / 1047; }
 
   .achievement__list { grid-template-columns: 1fr; gap: 44px; margin-top: 56px; }
-  .achievement-item__heading { font-size: 19px; }
+  .achievement-item__heading { font-size: 18px; }
   .achievement-item__desc { font-size: 12px; }
   .section--achievements::after { bottom: 52px; }
 
   .contact__desc { margin-top: 30px; font-size: 14px; line-height: 1.75; }
   .contact__email { margin-top: 16px; font-size: 13px; }
+  .contact__email a { font-size: 22px; }
   .contact__actions { margin-top: 26px; flex-direction: column; align-items: stretch; gap: 24px; }
   .contact__actions .text-link { align-self: flex-start; }
   .contact__socials { margin-top: 46px; gap: 10px; }
