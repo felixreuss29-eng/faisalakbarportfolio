@@ -723,12 +723,6 @@ body.menu-open { overflow: hidden; }
   }
 }
 
-@media (min-width: 1600px) {
-  .hero__tagline,
-  .hero__desc { max-width: 620px; }
-  .hero__portrait { left: 62%; right: auto; }
-}
-
 /* ---------- CONTACT ---------- */
 .section--contact { min-height: 760px; padding: 64px 100px 100px; }
 .contact__desc {
@@ -804,6 +798,29 @@ body.menu-open { overflow: hidden; }
   }
   .hero__portrait i { left: 14px; top: 14px; height: 30px; }
   .hero__portrait img { object-position: 50% 28%; }
+}
+
+/* Hero portrait: diperbesar dan dirapatkan ke teks pada layar laptop/desktop. */
+@media (min-width: 1200px) {
+  .hero { padding-left: max(100px, calc((100% - 1120px) / 2)); }
+  .hero__tagline,
+  .hero__desc { max-width: 600px; }
+  .hero__portrait {
+    left: calc(50% + 140px);
+    right: auto;
+    width: 340px;
+    height: 450px;
+  }
+}
+
+@media (min-width: 1600px) {
+  .hero__tagline,
+  .hero__desc { max-width: 660px; }
+  .hero__portrait {
+    left: calc(50% + 150px);
+    width: 380px;
+    height: 500px;
+  }
 }
 
 @media (min-width: 1024px) and (max-width: 1319px) {
