@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Karya FAISAL AKBAR. — proyek desain antarmuka, pengalaman digital, dan pengembangan web."
+    />
+    <meta name="theme-color" content="#777777" />
+    <title>Karya — FAISAL AKBAR.</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Manrope:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="pages.css" />
+    <noscript><style>.preloader { display: none !important; }</style></noscript>
+  </head>
+
+  <body>
+    <div class="preloader" aria-hidden="true">
+      <div class="preloader__sheet"></div>
+      <svg class="preloader__curve" viewBox="0 0 100 100" preserveAspectRatio="none">
+        <path d="M0 0 H100 V22 Q50 84 0 22 Z"></path>
+      </svg>
+      <div class="preloader__greeting">
+        <span class="preloader__dot"></span>
+        <span class="preloader__word">Halo</span>
+      </div>
+    </div>
+
+    <div class="cursor" aria-hidden="true"></div>
+    <div class="grain" aria-hidden="true"></div>
+
+    <main class="page page--ink">
+      <header class="nav">
+        <a class="nav__brand" href="index.html" aria-label="FAISAL AKBAR, ke halaman utama">
+          <span class="brand-mark" aria-hidden="true">F</span>
+          FAISAL AKBAR.
+        </a>
+
+        <nav class="nav__links" aria-label="Navigasi utama">
+          <a href="work.html" aria-current="page">
+            <svg class="nav-icon nav-icon--work" viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="3" y="3" width="7" height="7" rx="1"></rect>
+              <rect x="14" y="3" width="7" height="7" rx="1"></rect>
+              <rect x="3" y="14" width="7" height="7" rx="1"></rect>
+              <rect class="nav-icon__pulse" x="14" y="14" width="7" height="7" rx="1"></rect>
+            </svg>
+            Karya
+          </a>
+          <a href="about.html">
+            <svg class="nav-icon nav-icon--about" viewBox="0 0 24 24" aria-hidden="true">
+              <circle class="nav-icon__pulse" cx="12" cy="8" r="4"></circle>
+              <path d="M4.5 20c0-4.2 3.4-7 7.5-7s7.5 2.8 7.5 7"></path>
+            </svg>
+            Tentang
+          </a>
+          <a href="contact.html">
+            <svg class="nav-icon nav-icon--contact" viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="3" y="5" width="18" height="14" rx="2"></rect>
+              <path class="nav-icon__flap" d="M3 7l9 6 9-6"></path>
+            </svg>
+            Kontak
+          </a>
+        </nav>
+      </header>
+
+      <button class="menu-toggle" type="button" aria-label="Buka menu" aria-expanded="false" aria-controls="site-menu">
+        <span></span>
+        <span></span>
+      </button>
+
+      <div class="menu" id="site-menu" aria-hidden="true">
+        <button class="menu__backdrop" type="button" aria-label="Tutup menu" tabindex="-1"></button>
+        <nav class="menu__panel" aria-label="Navigasi seluler">
+          <div>
+            <p class="menu__label">Navigasi</p>
+            <div class="menu__nav">
+              <a href="index.html">
+                <svg class="nav-icon nav-icon--home" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M3 11l9-7 9 7"></path>
+                  <path d="M5.5 9.5V20h13V9.5"></path>
+                  <path d="M10 20v-5h4v5"></path>
+                </svg>
+                Home
+              </a>
+              <a href="work.html">
+                <svg class="nav-icon nav-icon--work" viewBox="0 0 24 24" aria-hidden="true">
+                  <rect x="3" y="3" width="7" height="7" rx="1"></rect>
+                  <rect x="14" y="3" width="7" height="7" rx="1"></rect>
+                  <rect x="3" y="14" width="7" height="7" rx="1"></rect>
+                  <rect class="nav-icon__pulse" x="14" y="14" width="7" height="7" rx="1"></rect>
+                </svg>
+                Karya
+              </a>
+              <a href="about.html">
+                <svg class="nav-icon nav-icon--about" viewBox="0 0 24 24" aria-hidden="true">
+                  <circle class="nav-icon__pulse" cx="12" cy="8" r="4"></circle>
+                  <path d="M4.5 20c0-4.2 3.4-7 7.5-7s7.5 2.8 7.5 7"></path>
+                </svg>
+                Tentang
+              </a>
+              <a href="contact.html">
+                <svg class="nav-icon nav-icon--contact" viewBox="0 0 24 24" aria-hidden="true">
+                  <rect x="3" y="5" width="18" height="14" rx="2"></rect>
+                  <path class="nav-icon__flap" d="M3 7l9 6 9-6"></path>
+                </svg>
+                Kontak
+              </a>
+            </div>
+          </div>
+          <div class="menu__socials">
+            <a href="mailto:felixreuss29@gmail.com">Email</a>
+            <a href="https://www.instagram.com/faisalakbar0423/" target="_blank" rel="noopener">Instagram</a>
+            <a href="https://dribbble.com/felixreuss29" target="_blank" rel="noopener">Dribbble</a>
+          </div>
+        </nav>
+      </div>
+
+      <section class="page__body" aria-labelledby="work-title">
+        <p class="page__eyebrow" data-reveal>Karya / 01</p>
+        <h1 class="page__title" id="work-title" data-reveal>Karya.</h1>
+        <p class="page__intro" data-reveal data-words>
+          Satu karya digital yang sudah saya bangun: platform berita dan
+          informasi terkini.
+        </p>
+
+        <p class="page__ghost" data-parallax="0.05" aria-hidden="true">Karya</p>
+
+        <div class="work-list" data-reveal>
+          <a
+            class="work-row"
+            href="https://faisalnews.web.id/"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Buka faisalnews.web.id di tab baru"
+          >
+            <span class="work-row__index">01</span>
+            <h2 class="work-row__name">faisalnews.web.id</h2>
+            <span class="work-row__tag">Platform Berita Digital</span>
+          </a>
+        </div>
+
+        <div class="work-preview" aria-hidden="true">
+          <div class="work-preview__stack">
+            <div class="work-preview__slide">
+              <img src="assets/faisalnews-web.png" alt="" />
+              <span>01 / Karya</span>
+              <strong>faisalnews.web.id</strong>
+            </div>
+          </div>
+          <span class="work-preview__view">Buka</span>
+        </div>
+
+        <div class="work-reveal" aria-hidden="true">
+          <button class="work-reveal__backdrop" type="button" aria-label="Tutup pratinjau" tabindex="-1"></button>
+          <a
+            class="work-reveal__image"
+            href="https://faisalnews.web.id/"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Buka faisalnews.web.id di tab baru"
+          >
+            <img src="assets/faisalnews-web.png" alt="Tampilan situs faisalnews.web.id" />
+          </a>
+        </div>
+      </section>
+
+      <footer class="page-foot">
+        <span>FAISAL AKBAR. © 2026</span>
+        <a class="pill" href="index.html"><span>Kembali ke HOME</span></a>
+      </footer>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
