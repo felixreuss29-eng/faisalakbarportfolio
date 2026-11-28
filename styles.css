@@ -262,7 +262,7 @@ button { font: inherit; }
 
 .hero__tagline {
   margin: 70px 0 0;
-  max-width: 650px;
+  max-width: 520px;
   font-family: var(--serif);
   font-size: 36px;
   line-height: 1.18;
@@ -779,7 +779,7 @@ button { font: inherit; }
   .hero__eyebrow { margin-left: 34px; gap: 16px; font-size: 9px; letter-spacing: 2px; }
   .hero__eyebrow .mark { width: 24px; }
   .hero__name { margin-top: 46px; font-size: 46px; line-height: .94; letter-spacing: -.8px; width: 190px; }
-  .hero__tagline { margin-top: 88px; font-size: 32px; line-height: 1.16; letter-spacing: -.2px; }
+  .hero__tagline { margin-top: 88px; max-width: 342px; font-size: 32px; line-height: 1.16; letter-spacing: -.2px; }
   .hero__desc { margin-top: 36px; font-size: 14px; line-height: 1.7; }
   .hero__actions { margin-top: 44px; flex-direction: column; align-items: stretch; gap: 24px; }
   .btn { width: 100%; height: 50px; font-size: 10px; }
