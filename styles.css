@@ -38,21 +38,6 @@
   --ls-mono: .04em;
 }
 
-[data-theme="dark"] {
-  --ink: #F7F7F5;
-  --paper: #101010;
-  --muted: #A6A6A1;
-  --burgundy: #D0818D;
-  --line: #2E2E2E;
-  --line-soft: #242424;
-  --soft: #1C1C1C;
-  --preview: #1A1A1A;
-  --side-muted: #9A9A9A;
-  --side-dim: #6E6E6E;
-  --sidebar-bg: #0A0A0A;
-  --sidebar-line: #2A2A2A;
-}
-
 * { box-sizing: border-box; }
 
 html {
@@ -167,33 +152,6 @@ button { font: inherit; }
 
 .social-link:hover { color: var(--burgundy); }
 
-.theme-toggle {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  margin: 0 0 4px;
-  padding: 0;
-  border: 0;
-  background: none;
-  color: var(--side-muted);
-  font-size: 10px;
-  font-weight: 600;
-  letter-spacing: 1.6px;
-  cursor: pointer;
-  transition: color .25s ease;
-}
-.theme-toggle:hover { color: var(--white); }
-.theme-toggle:focus-visible { outline: 1px solid var(--burgundy); outline-offset: 4px; }
-.theme-toggle__icon {
-  width: 13px;
-  height: 13px;
-  border: 1px solid currentColor;
-  border-radius: 50%;
-  background: linear-gradient(90deg, currentColor 0 50%, transparent 50% 100%);
-  transition: transform .35s ease;
-}
-[data-theme="dark"] .theme-toggle__icon { transform: rotate(180deg); }
-
 .sidebar__copy {
   margin: 14px 0 0;
   font-size: 9px;
@@ -232,14 +190,6 @@ button { font: inherit; }
 }
 .topnav__link:hover,
 .topnav__link.is-active { color: var(--white); }
-.theme-toggle--header {
-  margin: 0;
-  color: var(--side-muted);
-  font-size: 11px;
-  letter-spacing: .4px;
-  white-space: nowrap;
-}
-.theme-toggle--header:hover { color: var(--white); }
 .mobile-nav__logo {
   font-family: var(--font-heading);
   font-size: 16px;
@@ -879,8 +829,6 @@ body.menu-open { overflow: hidden; }
 
 @media (max-width: 900px) {
   .topnav { display: none; }
-  .theme-toggle--header { margin-left: auto; margin-right: 14px; }
-  .theme-toggle--header .theme-toggle__label { display: none; }
   .menu-toggle { display: flex; }
   .section--experience { min-height: auto; }
   .experience__intro { position: static; width: auto; margin-top: 30px; font-size: 13px; }
@@ -1074,7 +1022,6 @@ p {
 /* Small uppercase metadata and technical labels */
 .sidebar__subtitle,
 .sidebar__copy,
-.theme-toggle,
 .hero__eyebrow,
 .hero__count,
 .section__index,
@@ -1092,7 +1039,6 @@ p {
   line-height: var(--lh-small);
   letter-spacing: var(--ls-mono);
 }
-.theme-toggle { font-weight: 700; }
 .timeline__index { font-size: 13px; letter-spacing: 0; }
 
 /* Navigation */

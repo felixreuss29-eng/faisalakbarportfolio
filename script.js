@@ -7,41 +7,6 @@ const mobileMenu = document.getElementById("mobile-menu");
 const sections = Array.from(document.querySelectorAll("main section[id]"));
 const navLinks = Array.from(document.querySelectorAll("[data-nav]"));
 
-// Mode terang / gelap — pilihan disimpan di browser.
-const root = document.documentElement;
-const themeButtons = Array.from(document.querySelectorAll(".theme-toggle"));
-const THEME_KEY = "faisal-portfolio-theme";
-
-function applyTheme(theme) {
-  const dark = theme === "dark";
-  root.setAttribute("data-theme", dark ? "dark" : "light");
-  themeButtons.forEach((button) => {
-    button.setAttribute("aria-pressed", String(dark));
-    button.setAttribute("aria-label", dark ? "Aktifkan mode terang" : "Aktifkan mode gelap");
-    const label = button.querySelector(".theme-toggle__label");
-    if (label) label.textContent = dark ? "MODE TERANG" : "MODE GELAP";
-  });
-  try {
-    localStorage.setItem(THEME_KEY, dark ? "dark" : "light");
-  } catch (error) {
-    /* localStorage bisa diblokir pada file:// — theme tetap berjalan. */
-  }
-}
-
-let savedTheme = "light";
-try {
-  savedTheme = localStorage.getItem(THEME_KEY) || "light";
-} catch (error) {
-  savedTheme = "light";
-}
-applyTheme(savedTheme === "dark" ? "dark" : "light");
-
-themeButtons.forEach((button) => {
-  button.addEventListener("click", () => {
-    applyTheme(root.getAttribute("data-theme") === "dark" ? "light" : "dark");
-  });
-});
-
 function setMenu(open) {
   if (!mobileMenu || !menuToggle) return;
   mobileMenu.classList.toggle("is-open", open);
