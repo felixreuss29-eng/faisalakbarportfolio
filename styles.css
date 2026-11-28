@@ -678,8 +678,9 @@ button { font: inherit; }
   .section::before, .section--achievements::after, .contact__footer { left: 64px; right: 64px; }
   .hero, .section { padding-left: 64px; padding-right: 64px; }
   .hero__portrait { top: 104px; right: 32px; width: 120px; height: 160px; }
-  .experience__intro { left: 64px; width: 300px; }
-  .timeline { left: 420px; width: 420px; }
+  .experience__intro { left: 64px; width: 240px; }
+  .timeline { left: 344px; width: calc(100% - 408px); padding-left: 48px; }
+  .timeline__index { left: -32px; }
   .projects__grid { grid-template-columns: 1fr 1fr; column-gap: 40px; }
   .preview { height: 260px; }
 }
