@@ -660,8 +660,16 @@ button { font: inherit; }
 
 /* ---------- RESPONSIVE ---------- */
 @media (max-width: 1279px) {
-  .hero__portrait { display: none; }
   .hero { min-height: 820px; }
+  .hero__portrait {
+    top: 120px;
+    right: 40px;
+    width: 150px;
+    height: 200px;
+    box-shadow: 0 16px 40px rgba(16, 16, 16, .16);
+  }
+  .hero__portrait i { left: 14px; top: 14px; height: 30px; }
+  .hero__portrait img { object-position: 50% 28%; }
 }
 
 @media (max-width: 1023px) {
@@ -669,6 +677,7 @@ button { font: inherit; }
   .content { margin-left: 240px; width: calc(100% - 240px); }
   .section::before, .section--achievements::after, .contact__footer { left: 64px; right: 64px; }
   .hero, .section { padding-left: 64px; padding-right: 64px; }
+  .hero__portrait { top: 104px; right: 32px; width: 120px; height: 160px; }
   .experience__intro { left: 64px; width: 300px; }
   .timeline { left: 420px; width: 420px; }
   .projects__grid { grid-template-columns: 1fr 1fr; column-gap: 40px; }
