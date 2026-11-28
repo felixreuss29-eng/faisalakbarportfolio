@@ -451,7 +451,8 @@ button { font: inherit; }
   position: absolute;
   top: 310px;
   left: 548px;
-  width: 460px;
+  right: 152px;
+  width: auto;
   border-left: 1px solid var(--line);
   padding-left: 72px;
 }
@@ -675,7 +676,7 @@ button { font: inherit; }
 
 @media (min-width: 1024px) and (max-width: 1319px) {
   .experience__intro { width: 260px; }
-  .timeline { left: 392px; width: calc(100% - 492px); padding-left: 48px; }
+  .timeline { left: 392px; right: 100px; width: auto; padding-left: 48px; }
   .timeline__index { left: -32px; }
   .skills__grid { gap: 80px; }
 }
@@ -687,7 +688,7 @@ button { font: inherit; }
   .hero, .section { padding-left: 64px; padding-right: 64px; }
   .hero__portrait { top: 104px; right: 32px; width: 120px; height: 160px; }
   .experience__intro { left: 64px; width: 240px; }
-  .timeline { left: 344px; width: calc(100% - 408px); padding-left: 48px; }
+  .timeline { left: 344px; right: 64px; width: auto; padding-left: 48px; }
   .timeline__index { left: -32px; }
   .section--skills { min-height: auto; }
   .skills__grid { margin-top: 40px; grid-template-columns: 1fr; gap: 48px; }
