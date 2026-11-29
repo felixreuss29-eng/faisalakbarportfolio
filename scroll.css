@@ -117,7 +117,7 @@
   font-weight: 500;
   line-height: 1.24;
   letter-spacing: -0.04em;
-  color: #000000;
+  color: #ffffff;
 }
 
 .scroll-about .about-lead {
@@ -125,7 +125,7 @@
   margin: clamp(18px, 2.4vh, 30px) 0 0;
   font-size: clamp(14px, 1.2vw, 17px);
   line-height: 1.7;
-  color: #111111;
+  color: #f5f5f5;
 }
 
 .scroll-about .about-grid {
@@ -436,6 +436,10 @@
   .scroll-section .page__ghost {
     top: 18px;
     font-size: 28vw;
+  }
+
+  .page--ink .page__ghost {
+    -webkit-text-stroke-color: rgba(255, 255, 255, 0.24);
   }
 
   .scroll-about .about-statement {

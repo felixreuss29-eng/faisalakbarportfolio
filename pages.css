@@ -90,11 +90,11 @@
   color: var(--muted);
 }
 
-/* Karya & Tentang: seluruh tipografi halaman memakai tinta hitam di atas abu. */
+/* Karya & Tentang: seluruh tipografi halaman memakai putih yang jelas di atas abu. */
 .page--ink {
-  --page-ink: #000000;
-  --page-ink-soft: #111111;
-  --page-line: rgba(0, 0, 0, 0.2);
+  --page-ink: #ffffff;
+  --page-ink-soft: #f5f5f5;
+  --page-line: rgba(255, 255, 255, 0.28);
 }
 
 .page--ink .nav__brand,
@@ -177,12 +177,12 @@
 }
 
 .page--ink .page__ghost {
-  -webkit-text-stroke: 1px rgba(0, 0, 0, 0.16);
+  -webkit-text-stroke: 1px rgba(255, 255, 255, 0.24);
 }
 
 .page--ink .pill {
   color: var(--page-ink);
-  border-color: rgba(0, 0, 0, 0.35);
+  border-color: rgba(255, 255, 255, 0.45);
 }
 
 .page--ink .pill::before { background: var(--page-ink); }
