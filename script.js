@@ -90,9 +90,9 @@
 
   /* ---------- Jam lokal Riau (WIB) ---------- */
 
-  var clock = document.querySelector('[data-clock]');
+  var clocks = Array.prototype.slice.call(document.querySelectorAll('[data-clock]'));
 
-  if (clock && window.Intl) {
+  if (clocks.length && window.Intl) {
     var timeFormat = new Intl.DateTimeFormat('id-ID', {
       timeZone: 'Asia/Jakarta',
       hour: '2-digit',
@@ -102,8 +102,11 @@
 
     function tickClock() {
       var now = new Date();
-      clock.textContent = timeFormat.format(now).replace('.', ':') + ' WIB';
-      clock.setAttribute('datetime', now.toISOString());
+      var label = timeFormat.format(now).replace('.', ':') + ' WIB';
+      clocks.forEach(function (clock) {
+        clock.textContent = label;
+        clock.setAttribute('datetime', now.toISOString());
+      });
     }
 
     tickClock();

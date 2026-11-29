@@ -131,33 +131,162 @@
   justify-content: space-between;
   gap: 24px;
   padding: 26px var(--pad) 32px;
-  border-top: 1px solid rgba(0, 0, 0, 0.16);
-  background: var(--bg);
-  color: #000000;
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+  background: var(--dark);
+  color: var(--text);
   font-size: 12px;
 }
 
 .site-foot > span:nth-child(2) {
+  opacity: 0.6;
+}
+
+/* ---------- Kontak: footer gelap ala Dennis ---------- */
+
+.scroll-contact {
+  background: var(--dark);
+  color: var(--text);
+  padding-top: clamp(96px, 13vh, 160px);
+  padding-bottom: clamp(40px, 6vh, 72px);
+}
+
+.scroll-contact::before {
+  background:
+    radial-gradient(
+      ellipse 50% 50% at 22% 6%,
+      rgba(255, 255, 255, 0.1),
+      transparent 70%
+    ),
+    radial-gradient(100% 80% at 50% 110%, rgba(0, 0, 0, 0.2), transparent 70%);
+}
+
+.scroll-contact::after {
+  background: none;
+}
+
+.scroll-contact .page__eyebrow,
+.scroll-contact .contact-display,
+.scroll-contact .contact-row span,
+.scroll-contact .contact-row a,
+.scroll-contact .contact-row strong,
+.scroll-contact .contact-meta__label,
+.scroll-contact .contact-meta__value,
+.scroll-contact .contact-socials a {
+  color: var(--text);
+  text-shadow: none;
+}
+
+.scroll-contact .page__eyebrow,
+.scroll-contact .contact-row span,
+.scroll-contact .contact-meta__label {
   opacity: 0.62;
 }
 
-.site-foot .pill {
-  color: #000000;
-  border-color: rgba(0, 0, 0, 0.4);
+.scroll-contact .page__ghost {
+  -webkit-text-stroke: 1px rgba(255, 255, 255, 0.09);
 }
 
-.site-foot .pill::before {
-  background: #000000;
+.contact-hero {
+  display: grid;
+  grid-template-columns: 72px minmax(0, 1fr) auto;
+  align-items: end;
+  gap: clamp(18px, 2.4vw, 36px);
 }
 
-.site-foot .pill::after {
-  background: #ffffff;
+.contact-avatar {
+  display: grid;
+  place-items: center;
+  width: 72px;
+  height: 72px;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  border-radius: 50%;
+  font-family: var(--font-display);
+  font-size: 30px;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.05em;
 }
 
-.site-foot .pill:hover,
-.site-foot .pill:focus-visible {
+.contact-display {
+  margin: 12px 0 0;
+  font-family: var(--font-display);
+  font-size: clamp(44px, 6.4vw, 88px);
+  font-weight: 500;
+  line-height: 0.98;
+  letter-spacing: -0.055em;
+}
+
+.contact-pill {
+  min-width: 156px;
+  background: #445ae9;
+  border-color: #445ae9;
   color: #ffffff;
-  border-color: #000000;
+}
+
+.contact-pill::before { background: #ffffff; }
+.contact-pill::after { background: #2f43bd; }
+
+.contact-pill:hover,
+.contact-pill:focus-visible {
+  color: #2f43bd;
+  border-color: #ffffff;
+}
+
+.scroll-contact .contact-list {
+  margin-top: clamp(46px, 7vh, 84px);
+}
+
+.scroll-contact .contact-row {
+  grid-template-columns: 180px minmax(0, 1fr);
+  padding-block: clamp(18px, 2.4vh, 30px);
+}
+
+.scroll-contact .contact-row a,
+.scroll-contact .contact-row strong {
+  font-size: clamp(19px, 2.6vw, 34px);
+}
+
+.contact-meta {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(20px, 3vw, 48px);
+  margin-top: clamp(40px, 6vh, 72px);
+  padding-top: 20px;
+  border-top: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+.contact-meta__label {
+  margin: 0 0 10px;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.contact-meta__value {
+  margin: 0;
+  font-size: 14px;
+}
+
+.contact-socials {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.contact-socials a {
+  font-size: 14px;
+  opacity: 0.8;
+  transition: opacity 0.3s ease;
+}
+
+.contact-socials a:hover,
+.contact-socials a:focus-visible {
+  opacity: 1;
 }
 
 /* ---------- Responsive ---------- */
@@ -179,6 +308,34 @@
   .scroll-section .page__ghost {
     top: 18px;
     font-size: 28vw;
+  }
+
+  .contact-hero {
+    grid-template-columns: 56px minmax(0, 1fr);
+    align-items: center;
+  }
+
+  .contact-avatar {
+    width: 56px;
+    height: 56px;
+    font-size: 24px;
+  }
+
+  .contact-pill {
+    grid-column: 1 / -1;
+    justify-self: start;
+    min-width: 0;
+  }
+
+  .scroll-contact .contact-row {
+    grid-template-columns: 1fr;
+    gap: 10px;
+    padding: 20px 0;
+  }
+
+  .contact-meta {
+    grid-template-columns: 1fr;
+    gap: 20px;
   }
 
   .site-foot {
