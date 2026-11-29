@@ -137,8 +137,17 @@
   align-self: start;
 }
 
+.scroll-about .about-more {
+  gap: clamp(24px, 3vw, 52px);
+}
+
 .scroll-about .awards {
-  margin-top: clamp(40px, 5vh, 64px);
+  margin-top: clamp(20px, 2.5vh, 32px);
+}
+
+.scroll-about .awards .about-block__label {
+  margin-bottom: 12px;
+  padding-bottom: 9px;
 }
 
 .scroll-about .awards__item {
