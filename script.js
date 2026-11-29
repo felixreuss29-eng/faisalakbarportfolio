@@ -88,31 +88,6 @@
     });
   });
 
-  /* ---------- Jam lokal Riau (WIB) ---------- */
-
-  var clocks = Array.prototype.slice.call(document.querySelectorAll('[data-clock]'));
-
-  if (clocks.length && window.Intl) {
-    var timeFormat = new Intl.DateTimeFormat('id-ID', {
-      timeZone: 'Asia/Jakarta',
-      hour: '2-digit',
-      minute: '2-digit',
-      hour12: false
-    });
-
-    function tickClock() {
-      var now = new Date();
-      var label = timeFormat.format(now).replace('.', ':') + ' WIB';
-      clocks.forEach(function (clock) {
-        clock.textContent = label;
-        clock.setAttribute('datetime', now.toISOString());
-      });
-    }
-
-    tickClock();
-    window.setInterval(tickClock, 30000);
-  }
-
   /* ---------- Reveal on scroll ---------- */
 
   var reveals = Array.prototype.slice.call(document.querySelectorAll('[data-reveal]'));
