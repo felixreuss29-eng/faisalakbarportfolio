@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="theme-color" content="#252525" />
+    <title>Dashboard — FAISAL AKBAR.</title>
+    <link rel="icon" type="image/svg+xml" href="../assets/faisal-mark.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="admin.css" />
+  </head>
+
+  <body>
+    <div class="admin">
+      <header class="admin__head">
+        <a class="admin__brand" href="../index.html">
+          <svg class="admin__mark" viewBox="0 0 64 64" aria-hidden="true">
+            <rect x="2" y="2" width="60" height="60" rx="14" fill="#252525" />
+            <path d="M17 14H46L42 22H25V27H40L36 35H25V50H17Z" fill="#F5F5F5" />
+          </svg>
+          <span>FAISAL AKBAR.</span>
+        </a>
+        <span class="admin__tag">Dashboard konten</span>
+        <div class="admin__head-right">
+          <button class="link-btn" id="disconnectBtn" type="button" hidden>Putuskan</button>
+          <a class="admin__site" href="../index.html">Lihat website ↗</a>
+        </div>
+      </header>
+
+      <section class="card connect" id="connectCard">
+        <h1>Hubungkan GitHub</h1>
+        <p class="lead">
+          Dashboard ini menyimpan perubahan langsung ke file
+          <code>data/content.js</code> di repo portofolio. Setelah disimpan, GitHub
+          Pages otomatis membangun ulang web dalam sekitar satu menit.
+        </p>
+
+        <label class="label" for="token">Personal Access Token</label>
+        <div class="row">
+          <input
+            id="token"
+            type="password"
+            placeholder="github_pat_..."
+            autocomplete="off"
+            spellcheck="false"
+          />
+          <button class="btn-primary" id="connectBtn" type="button">Hubungkan</button>
+        </div>
+
+        <label class="check">
+          <input id="remember" type="checkbox" />
+          <span>Ingat token di browser ini</span>
+        </label>
+
+        <p class="hint">
+          Buat token di GitHub → <strong>Settings → Developer settings → Personal
+          access tokens → Fine-grained tokens</strong>. Pilih repo
+          <code>faisalakbarportfolio</code> dan beri izin
+          <strong>Contents: Read and write</strong>. Jangan bagikan token Anda kepada
+          siapa pun.
+        </p>
+        <p class="status" id="connectStatus" role="status"></p>
+      </section>
+
+      <main class="workspace" id="workspace" hidden>
+        <div class="workspace__top">
+          <div class="tabs" role="tablist" aria-label="Bagian konten">
+            <button class="is-active" type="button" data-tab="work" role="tab" aria-selected="true">Karya</button>
+            <button type="button" data-tab="skills" role="tab" aria-selected="false">Keahlian</button>
+            <button type="button" data-tab="awards" role="tab" aria-selected="false">Penghargaan</button>
+          </div>
+          <div class="workspace__actions">
+            <span class="dirty" id="dirty">Belum ada perubahan</span>
+            <button class="btn-primary" id="saveBtn" type="button">Simpan ke GitHub</button>
+          </div>
+        </div>
+
+        <p class="status save-status" id="saveStatus" role="status"></p>
+
+        <section class="panel is-active" id="panel-work" role="tabpanel">
+          <div class="panel__head">
+            <p>Proyek yang tampil di halaman <strong>Karya</strong>.</p>
+            <button class="btn-ghost" type="button" data-add="work">+ Tambah karya</button>
+          </div>
+          <div class="items" id="items-work"></div>
+        </section>
+
+        <section class="panel" id="panel-skills" role="tabpanel">
+          <div class="panel__head">
+            <p>Daftar kemampuan di halaman <strong>Tentang</strong>.</p>
+            <button class="btn-ghost" type="button" data-add="skills">+ Tambah keahlian</button>
+          </div>
+          <div class="items" id="items-skills"></div>
+        </section>
+
+        <section class="panel" id="panel-awards" role="tabpanel">
+          <div class="panel__head">
+            <p>Penghargaan dan sertifikasi di halaman <strong>Tentang</strong>.</p>
+            <button class="btn-ghost" type="button" data-add="awards">+ Tambah penghargaan</button>
+          </div>
+          <div class="items" id="items-awards"></div>
+        </section>
+      </main>
+
+      <footer class="admin__foot">
+        Setiap teks bisa diisi dalam dua bahasa. Urutan item di dashboard sama dengan
+        urutan di website.
+      </footer>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>

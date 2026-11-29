@@ -353,6 +353,133 @@
 
   applyLanguage();
 
+  /* ---------- Konten dari dashboard (data/content.js) ---------- */
+
+  var siteData = window.PORTFOLIO_DATA;
+
+  function pick(value) {
+    if (value && typeof value === 'object') {
+      return value[language] || value.en || value.id || '';
+    }
+    return value == null ? '' : String(value);
+  }
+
+  function makeEl(tag, className, text) {
+    var node = document.createElement(tag);
+    if (className) node.className = className;
+    if (text != null) node.textContent = text;
+    return node;
+  }
+
+  function number(index) {
+    return String(index + 1).padStart(2, '0');
+  }
+
+  function renderWorkData() {
+    var items = siteData && siteData.work;
+    var list = document.querySelector('.work-list');
+    if (!items || !items.length || !list) return;
+
+    var first = items[0];
+    var intro = document.querySelector('.page__intro');
+    if (intro && first.description) intro.textContent = pick(first.description);
+
+    var rows = document.createDocumentFragment();
+    items.forEach(function (item, index) {
+      var row = makeEl('a', 'work-row');
+      row.href = item.url || '#';
+      row.target = '_blank';
+      row.rel = 'noopener noreferrer';
+      row.setAttribute('data-index', String(index));
+      row.setAttribute(
+        'aria-label',
+        language === 'id'
+          ? 'Buka ' + (item.name || 'karya') + ' di tab baru'
+          : 'Open ' + (item.name || 'project') + ' in a new tab'
+      );
+      row.appendChild(makeEl('span', 'work-row__index', number(index)));
+      row.appendChild(makeEl('h2', 'work-row__name', item.name || ''));
+      row.appendChild(makeEl('span', 'work-row__tag', pick(item.category)));
+      rows.appendChild(row);
+    });
+    list.replaceChildren(rows);
+
+    var stack = document.querySelector('.work-preview__stack');
+    if (stack) {
+      var slides = document.createDocumentFragment();
+      items.forEach(function (item, index) {
+        var slide = makeEl('div', 'work-preview__slide');
+        if (item.image) {
+          var image = makeEl('img');
+          image.src = item.image;
+          image.alt = '';
+          slide.appendChild(image);
+        }
+        slide.appendChild(
+          makeEl('span', '', number(index) + ' / ' + (language === 'id' ? 'Karya' : 'Work'))
+        );
+        slide.appendChild(makeEl('strong', '', item.name || ''));
+        slides.appendChild(slide);
+      });
+      stack.replaceChildren(slides);
+    }
+
+    var revealLink = document.querySelector('.work-reveal__image');
+    if (revealLink) {
+      revealLink.href = first.url || '#';
+      var revealImage = revealLink.querySelector('img');
+      if (revealImage) {
+        if (first.image) revealImage.src = first.image;
+        revealImage.alt = language === 'id'
+          ? 'Tampilan situs ' + (first.name || 'karya')
+          : 'Preview of ' + (first.name || 'project');
+      }
+    }
+  }
+
+  function renderSkillsData() {
+    var items = siteData && siteData.skills;
+    var block = document.querySelector('.about-block--skills');
+    if (!items || !items.length || !block) return;
+    var list = block.querySelector('ul');
+    if (!list) return;
+
+    var rows = document.createDocumentFragment();
+    items.forEach(function (item, index) {
+      var row = makeEl('li');
+      row.appendChild(makeEl('span', '', number(index)));
+      var copy = makeEl('div');
+      copy.appendChild(makeEl('strong', '', pick(item.title)));
+      copy.appendChild(makeEl('small', '', pick(item.details)));
+      row.appendChild(copy);
+      rows.appendChild(row);
+    });
+    list.replaceChildren(rows);
+  }
+
+  function renderAwardsData() {
+    var items = siteData && siteData.awards;
+    var list = document.querySelector('.awards__list');
+    if (!items || !items.length || !list) return;
+
+    var rows = document.createDocumentFragment();
+    items.forEach(function (item, index) {
+      var row = makeEl('li', 'awards__item');
+      row.appendChild(makeEl('span', 'awards__index', number(index)));
+      var copy = makeEl('div');
+      copy.appendChild(makeEl('p', 'awards__type', pick(item.type)));
+      copy.appendChild(makeEl('h2', 'awards__title', pick(item.title)));
+      copy.appendChild(makeEl('p', 'awards__desc', pick(item.desc)));
+      row.appendChild(copy);
+      rows.appendChild(row);
+    });
+    list.replaceChildren(rows);
+  }
+
+  renderWorkData();
+  renderSkillsData();
+  renderAwardsData();
+
   /* ---------- Preloader: salam berganti bahasa + lengkung ---------- */
 
   var preloader = document.querySelector('.preloader');
@@ -565,7 +692,7 @@
   var list = document.querySelector('.work-list');
   var preview = document.querySelector('.work-preview');
   var reveal = document.querySelector('.work-reveal');
-  var workRow = list ? list.querySelector('.work-row') : null;
+  var workRows = list ? Array.prototype.slice.call(list.querySelectorAll('.work-row')) : [];
 
   if (
     list && preview && !reduced &&
@@ -602,17 +729,27 @@
     list.addEventListener('mouseleave', deactivate);
   }
 
-  if (reveal && workRow && window.matchMedia('(max-width: 720px)').matches) {
+  if (reveal && workRows.length && window.matchMedia('(max-width: 720px)').matches) {
     var revealBackdrop = reveal.querySelector('.work-reveal__backdrop');
     var revealImage = reveal.querySelector('.work-reveal__image');
 
-    function openReveal(event) {
+    function openReveal(event, row) {
       if (
         event && (
           event.metaKey || event.ctrlKey || event.shiftKey || event.button !== 0
         )
       ) return;
       if (event) event.preventDefault();
+
+      var item = siteData && siteData.work
+        ? siteData.work[Number(row.getAttribute('data-index')) || 0]
+        : null;
+      if (item && revealImage) {
+        revealImage.href = item.url || '#';
+        var image = revealImage.querySelector('img');
+        if (image && item.image) image.src = item.image;
+      }
+
       reveal.classList.add('is-open');
       reveal.setAttribute('aria-hidden', 'false');
       document.body.classList.add('reveal-open');
@@ -624,7 +761,9 @@
       document.body.classList.remove('reveal-open');
     }
 
-    workRow.addEventListener('click', openReveal);
+    workRows.forEach(function (row) {
+      row.addEventListener('click', function (event) { openReveal(event, row); });
+    });
     revealBackdrop.addEventListener('click', closeReveal);
     revealImage.addEventListener('click', function () {
       window.setTimeout(closeReveal, 300);
