@@ -347,6 +347,28 @@
   opacity: 1;
 }
 
+/* ---------- Kontak sebagai halaman mandiri ---------- */
+
+.contact-page {
+  background: var(--dark);
+}
+
+.contact-page::before {
+  background:
+    radial-gradient(ellipse 46% 40% at 22% 4%, rgba(255, 255, 255, 0.1), transparent 72%),
+    radial-gradient(92% 72% at 50% 112%, rgba(0, 0, 0, 0.2), transparent 70%);
+}
+
+.contact-page::after {
+  background: none;
+}
+
+.contact-page .scroll-contact {
+  padding-top: 0;
+  padding-bottom: 0;
+  background: transparent;
+}
+
 /* ---------- Responsive ---------- */
 
 @media (max-width: 720px) {

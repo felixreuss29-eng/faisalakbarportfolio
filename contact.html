@@ -18,6 +18,7 @@
     />
     <link rel="stylesheet" href="style.css" />
     <link rel="stylesheet" href="pages.css" />
+    <link rel="stylesheet" href="scroll.css" />
     <noscript>
       <style>
         .preloader { display: none !important; }
@@ -42,15 +43,15 @@
     <div class="cursor" aria-hidden="true"></div>
     <div class="grain" aria-hidden="true"></div>
 
-    <main class="page page--ink">
+    <main class="page contact-page">
       <header class="nav">
-        <a class="nav__brand" href="index.html#home" aria-label="FAISAL AKBAR, ke halaman utama">
+        <a class="nav__brand" href="index.html" aria-label="FAISAL AKBAR, ke halaman utama">
           <span class="brand-mark" aria-hidden="true">F</span>
           FAISAL AKBAR.
         </a>
 
         <nav class="nav__links" aria-label="Navigasi utama">
-          <a href="index.html#work">
+          <a href="work.html">
             <svg class="nav-icon nav-icon--work" viewBox="0 0 24 24" aria-hidden="true">
               <rect x="3" y="3" width="7" height="7" rx="1"></rect>
               <rect x="14" y="3" width="7" height="7" rx="1"></rect>
@@ -59,14 +60,14 @@
             </svg>
             Karya
           </a>
-          <a href="index.html#about">
+          <a href="about.html">
             <svg class="nav-icon nav-icon--about" viewBox="0 0 24 24" aria-hidden="true">
               <circle class="nav-icon__pulse" cx="12" cy="8" r="4"></circle>
               <path d="M4.5 20c0-4.2 3.4-7 7.5-7s7.5 2.8 7.5 7"></path>
             </svg>
             Tentang
           </a>
-          <a href="index.html#contact" aria-current="page">
+          <a href="contact.html" aria-current="page">
             <svg class="nav-icon nav-icon--contact" viewBox="0 0 24 24" aria-hidden="true">
               <rect x="3" y="5" width="18" height="14" rx="2"></rect>
               <path class="nav-icon__flap" d="M3 7l9 6 9-6"></path>
@@ -87,7 +88,7 @@
           <div>
             <p class="menu__label">Navigasi</p>
             <div class="menu__nav">
-              <a href="index.html#home">
+              <a href="index.html">
                 <svg class="nav-icon nav-icon--home" viewBox="0 0 24 24" aria-hidden="true">
                   <path d="M3 11l9-7 9 7"></path>
                   <path d="M5.5 9.5V20h13V9.5"></path>
@@ -95,7 +96,7 @@
                 </svg>
                 Home
               </a>
-              <a href="index.html#work">
+              <a href="work.html">
                 <svg class="nav-icon nav-icon--work" viewBox="0 0 24 24" aria-hidden="true">
                   <rect x="3" y="3" width="7" height="7" rx="1"></rect>
                   <rect x="14" y="3" width="7" height="7" rx="1"></rect>
@@ -104,14 +105,14 @@
                 </svg>
                 Karya
               </a>
-              <a href="index.html#about">
+              <a href="about.html">
                 <svg class="nav-icon nav-icon--about" viewBox="0 0 24 24" aria-hidden="true">
                   <circle class="nav-icon__pulse" cx="12" cy="8" r="4"></circle>
                   <path d="M4.5 20c0-4.2 3.4-7 7.5-7s7.5 2.8 7.5 7"></path>
                 </svg>
                 Tentang
               </a>
-              <a href="index.html#contact">
+              <a href="contact.html">
                 <svg class="nav-icon nav-icon--contact" viewBox="0 0 24 24" aria-hidden="true">
                   <rect x="3" y="5" width="18" height="14" rx="2"></rect>
                   <path class="nav-icon__flap" d="M3 7l9 6 9-6"></path>
@@ -128,13 +129,21 @@
         </nav>
       </div>
 
-      <section class="page__body" aria-labelledby="contact-title">
-        <p class="page__eyebrow" data-reveal>Kontak / 03</p>
-        <h1 class="page__title" id="contact-title" data-reveal>Kontak.</h1>
-        <p class="page__intro" data-reveal data-words>
-          Punya ide proyek atau ingin berkolaborasi? Saya senang
-          mendiskusikannya lewat email.
-        </p>
+      <section class="page__body scroll-contact" aria-labelledby="contact-title">
+        <div class="contact-hero" data-reveal>
+          <span class="contact-avatar" aria-hidden="true">
+            <img src="assets/faisal-profile.png" alt="" draggable="false" />
+          </span>
+          <div class="contact-hero__copy">
+            <p class="page__eyebrow">Kontak / 03</p>
+            <h1 class="contact-display" id="contact-title" data-words>
+              Mari bekerja<br />sama.
+            </h1>
+          </div>
+          <a class="pill contact-pill" href="mailto:felixreuss29@gmail.com">
+            <span>Get in touch</span>
+          </a>
+        </div>
 
         <p class="page__ghost" data-parallax="0.05" aria-hidden="true">Kontak</p>
 
@@ -184,14 +193,29 @@
           </div>
         </div>
 
-        <a class="pill contact-cta" href="mailto:felixreuss29@gmail.com" data-reveal>
-          <span>Kirim email</span>
-        </a>
+        <div class="contact-meta">
+          <div class="contact-meta__col">
+            <p class="contact-meta__label">Versi</p>
+            <p class="contact-meta__value">2026 © Edition</p>
+          </div>
+          <div class="contact-meta__col">
+            <p class="contact-meta__label">Waktu lokal</p>
+            <p class="contact-meta__value"><time data-clock>--:-- WIB</time></p>
+          </div>
+          <div class="contact-meta__col">
+            <p class="contact-meta__label">Media</p>
+            <ul class="contact-socials">
+              <li><a href="mailto:felixreuss29@gmail.com">Email</a></li>
+              <li><a href="https://www.instagram.com/faisalakbar0423/" target="_blank" rel="noopener">Instagram</a></li>
+              <li><a href="https://dribbble.com/felixreuss29" target="_blank" rel="noopener">Dribbble</a></li>
+            </ul>
+          </div>
+        </div>
       </section>
 
       <footer class="page-foot">
         <span>FAISAL AKBAR. © 2026</span>
-        <a class="pill" href="index.html#home"><span>Kembali ke HOME</span></a>
+        <a class="pill" href="index.html"><span>Kembali ke HOME</span></a>
       </footer>
     </main>
 
