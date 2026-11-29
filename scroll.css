@@ -103,6 +103,58 @@
   top: clamp(12px, 3vh, 48px);
 }
 
+/* ---------- Tentang ritme Dennis: pernyataan dulu, detail kemudian ---------- */
+
+.scroll-about .page__ghost {
+  display: none;
+}
+
+.scroll-about .about-statement {
+  max-width: 24ch;
+  margin: clamp(24px, 3.6vh, 46px) 0 0;
+  font-family: var(--font-display);
+  font-size: clamp(28px, 3.6vw, 50px);
+  font-weight: 500;
+  line-height: 1.24;
+  letter-spacing: -0.04em;
+  color: #000000;
+}
+
+.scroll-about .about-lead {
+  max-width: 600px;
+  margin: clamp(18px, 2.4vh, 30px) 0 0;
+  font-size: clamp(14px, 1.2vw, 17px);
+  line-height: 1.7;
+  color: #111111;
+}
+
+.scroll-about .about-grid {
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  gap: clamp(34px, 4vw, 64px);
+}
+
+.scroll-about .focus-list {
+  align-self: start;
+}
+
+.scroll-about .awards {
+  margin-top: clamp(40px, 5vh, 64px);
+}
+
+.scroll-about .awards__item {
+  grid-template-columns: 34px minmax(0, 1fr);
+  gap: clamp(12px, 1.6vw, 24px);
+  padding: clamp(14px, 2vh, 22px) 0;
+}
+
+.scroll-about .awards__title {
+  font-size: clamp(16px, 1.5vw, 22px);
+}
+
+.scroll-about .about-cta {
+  margin-top: clamp(36px, 5vh, 64px);
+}
+
 .scroll-work .work-list,
 .scroll-about .about-grid,
 .scroll-contact .contact-list {
@@ -314,6 +366,16 @@
   .scroll-section .page__ghost {
     top: 18px;
     font-size: 28vw;
+  }
+
+  .scroll-about .about-statement {
+    max-width: none;
+    font-size: clamp(26px, 7.4vw, 40px);
+  }
+
+  .scroll-about .about-grid {
+    grid-template-columns: 1fr;
+    gap: 36px;
   }
 
   .contact-hero {
