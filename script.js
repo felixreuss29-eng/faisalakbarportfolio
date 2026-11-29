@@ -11,6 +11,348 @@
   var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 
+  /* ---------- Bilingual ID / EN ---------- */
+
+  function readLanguage() {
+    try {
+      return localStorage.getItem('faisal-lang') === 'id' ? 'id' : 'en';
+    } catch (error) {
+      return 'en';
+    }
+  }
+
+  function saveLanguage(language) {
+    try {
+      localStorage.setItem('faisal-lang', language);
+    } catch (error) {}
+  }
+
+  var language = readLanguage();
+
+  var copy = {
+    'Bahasa': { id: 'Bahasa', en: 'Language' },
+    'Halo': { id: 'Halo', en: 'Hello' },
+
+    'FAISAL AKBAR, kembali ke atas': {
+      id: 'FAISAL AKBAR, kembali ke atas',
+      en: 'FAISAL AKBAR, back to top'
+    },
+    'FAISAL AKBAR, ke halaman utama': {
+      id: 'FAISAL AKBAR, ke halaman utama',
+      en: 'FAISAL AKBAR, back to home'
+    },
+    'Navigasi utama': { id: 'Navigasi utama', en: 'Main navigation' },
+    'Navigasi seluler': { id: 'Navigasi seluler', en: 'Mobile navigation' },
+    'Navigasi': { id: 'Navigasi', en: 'Navigation' },
+    'Buka menu': { id: 'Buka menu', en: 'Open menu' },
+    'Tutup menu': { id: 'Tutup menu', en: 'Close menu' },
+    'Tutup pratinjau': { id: 'Tutup pratinjau', en: 'Close preview' },
+    'Karya': { id: 'Karya', en: 'Work' },
+    'Tentang': { id: 'Tentang', en: 'About' },
+    'Kontak': { id: 'Kontak', en: 'Contact' },
+
+    'Kreator Digital': { id: 'Kreator Digital', en: 'Digital Creator' },
+    '& Desainer Web': { id: '& Desainer Web', en: '& Web Designer' },
+    'Menjelajahi teknologi, desain digital,': {
+      id: 'Menjelajahi teknologi, desain digital,',
+      en: 'Exploring technology, digital design,'
+    },
+    'dan pengalaman web yang bermakna.': {
+      id: 'dan pengalaman web yang bermakna.',
+      en: 'and meaningful web experiences.'
+    },
+
+    'Karya / 01': { id: 'Karya / 01', en: 'Work / 01' },
+    'Karya.': { id: 'Karya.', en: 'Work.' },
+    'Satu karya digital yang sudah saya bangun: platform berita dan informasi terkini.': {
+      id: 'Satu karya digital yang sudah saya bangun: platform berita dan informasi terkini.',
+      en: 'One digital project I have built: a platform for news and current information.'
+    },
+    'Platform Berita Digital': {
+      id: 'Platform Berita Digital',
+      en: 'Digital News Platform'
+    },
+    '01 / Karya': { id: '01 / Karya', en: '01 / Work' },
+    'Buka': { id: 'Buka', en: 'Open' },
+    'Buka faisalnews.web.id di tab baru': {
+      id: 'Buka faisalnews.web.id di tab baru',
+      en: 'Open faisalnews.web.id in a new tab'
+    },
+    'Tampilan situs faisalnews.web.id': {
+      id: 'Tampilan situs faisalnews.web.id',
+      en: 'Preview of faisalnews.web.id'
+    },
+    'Kembali ke HOME': { id: 'Kembali ke HOME', en: 'Back to HOME' },
+
+    'Tentang / 02': { id: 'Tentang / 02', en: 'About / 02' },
+    'Saya membangun pengalaman digital yang sederhana, jelas, dan bermakna.': {
+      id: 'Saya membangun pengalaman digital yang sederhana, jelas, dan bermakna.',
+      en: 'I build digital experiences that are simple, clear, and meaningful.'
+    },
+    'Mahasiswa Sistem Informasi dari Riau yang merangkai desain dan teknologi menjadi karya yang tenang, konsisten, dan nyaman dipakai.': {
+      id: 'Mahasiswa Sistem Informasi dari Riau yang merangkai desain dan teknologi menjadi karya yang tenang, konsisten, dan nyaman dipakai.',
+      en: 'An Information Systems student from Riau who weaves design and technology into calm, consistent, and comfortable work.'
+    },
+    'Saya Faisal Akbar, mahasiswa Sistem Informasi di Antar Bangsa Jakarta asal Riau. Saya tertarik pada desain UI/UX dan pengembangan web, serta memanfaatkan teknologi dan AI untuk menciptakan karya digital yang sederhana, menarik, dan nyaman digunakan.': {
+      id: 'Saya Faisal Akbar, mahasiswa Sistem Informasi di Antar Bangsa Jakarta asal Riau. Saya tertarik pada desain UI/UX dan pengembangan web, serta memanfaatkan teknologi dan AI untuk menciptakan karya digital yang sederhana, menarik, dan nyaman digunakan.',
+      en: 'I am Faisal Akbar, an Information Systems student at Antar Bangsa Jakarta from Riau. I am interested in UI/UX design and web development, and use technology and AI to create digital work that is simple, engaging, and comfortable to use.'
+    },
+    'ASAL': { id: 'ASAL', en: 'ORIGIN' },
+    'PENDIDIKAN': { id: 'PENDIDIKAN', en: 'EDUCATION' },
+    'JURUSAN': { id: 'JURUSAN', en: 'MAJOR' },
+    'KETERTARIKAN': { id: 'KETERTARIKAN', en: 'INTERESTS' },
+    'Sistem Informasi': { id: 'Sistem Informasi', en: 'Information Systems' },
+    'Teknologi · Web · Desain Digital': {
+      id: 'Teknologi · Web · Desain Digital',
+      en: 'Technology · Web · Digital Design'
+    },
+    'Keahlian': { id: 'Keahlian', en: 'Skills' },
+    'Konsep & Desain Digital': {
+      id: 'Konsep & Desain Digital',
+      en: 'Digital Concept & Design'
+    },
+    'Perancangan Konsep Digital · UI/UX Design · Design Ideation · AI-Assisted Design · Microsoft Word': {
+      id: 'Perancangan Konsep Digital · UI/UX Design · Design Ideation · AI-Assisted Design · Microsoft Word',
+      en: 'Digital Concept Development · UI/UX Design · Design Ideation · AI-Assisted Design · Microsoft Word'
+    },
+    'Kemampuan Pribadi': { id: 'Kemampuan Pribadi', en: 'Personal Strengths' },
+    'Kepemimpinan · Kolaborasi Tim · Pemecahan Masalah · Manajemen Waktu': {
+      id: 'Kepemimpinan · Kolaborasi Tim · Pemecahan Masalah · Manajemen Waktu',
+      en: 'Leadership · Team Collaboration · Problem Solving · Time Management'
+    },
+    'Peran & Organisasi': { id: 'Peran & Organisasi', en: 'Roles & Organizations' },
+    'Sekretaris GMPRI – Riau': {
+      id: 'Sekretaris GMPRI – Riau',
+      en: 'Secretary of GMPRI – Riau'
+    },
+    'Menangani kesekretariatan mahasiswa GMPRI dan mendukung koordinasi kegiatan organisasi.': {
+      id: 'Menangani kesekretariatan mahasiswa GMPRI dan mendukung koordinasi kegiatan organisasi.',
+      en: 'Handled GMPRI student secretariat and supported coordination of organizational activities.'
+    },
+    'Wakil Presiden BEM Antar Bangsa Kabinet Suarasa': {
+      id: 'Wakil Presiden BEM Antar Bangsa Kabinet Suarasa',
+      en: 'Vice President of BEM Antar Bangsa, Suarasa Cabinet'
+    },
+    'Mendampingi pimpinan BEM, menyelaraskan program kerja, dan membantu kegiatan kemahasiswaan 2025–2026.': {
+      id: 'Mendampingi pimpinan BEM, menyelaraskan program kerja, dan membantu kegiatan kemahasiswaan 2025–2026.',
+      en: 'Supported BEM leadership, aligned work programs, and assisted student activities in 2025–2026.'
+    },
+    'Departemen Agama IPeMaRohil Jakarta': {
+      id: 'Departemen Agama IPeMaRohil Jakarta',
+      en: 'Religious Affairs Department of IPeMaRohil Jakarta'
+    },
+    'Mendukung kegiatan keagamaan mahasiswa dan pemuda Rokan Hilir di Jakarta.': {
+      id: 'Mendukung kegiatan keagamaan mahasiswa dan pemuda Rokan Hilir di Jakarta.',
+      en: 'Supported religious activities for students and youth from Rokan Hilir in Jakarta.'
+    },
+    'Penghargaan & Sertifikasi': {
+      id: 'Penghargaan & Sertifikasi',
+      en: 'Awards & Certifications'
+    },
+    'Juara 1': { id: 'Juara 1', en: '1st Place' },
+    'Lomba pidato atau ceramah agama': {
+      id: 'Lomba pidato atau ceramah agama',
+      en: 'Religious Speech and Lecture Competition'
+    },
+    'Podium Sekolah Ponpes Dar Aswaja, Rokan Hilir, Riau.': {
+      id: 'Podium Sekolah Ponpes Dar Aswaja, Rokan Hilir, Riau.',
+      en: 'Winner at Dar Aswaja Islamic Boarding School, Rokan Hilir, Riau.'
+    },
+    'Lembaga Bahasa LIA': { id: 'Lembaga Bahasa LIA', en: 'LIA Language Institute' },
+    'Program Bahasa Inggris tingkat dasar untuk dewasa (Elementary Levels).': {
+      id: 'Program Bahasa Inggris tingkat dasar untuk dewasa (Elementary Levels).',
+      en: 'Elementary-level English program for adults.'
+    },
+    'Workshop desain web di Aula STMIK Antar Bangsa, 1 Februari 2025.': {
+      id: 'Workshop desain web di Aula STMIK Antar Bangsa, 1 Februari 2025.',
+      en: 'Web design workshop at the STMIK Antar Bangsa Hall, 1 February 2025.'
+    },
+    'Seminar Internasional': { id: 'Seminar Internasional', en: 'International Seminar' },
+    'Seminar internasional tentang transformasi digital dalam perspektif komunikasi Islam, ekonomi, hukum, dan pendidikan global.': {
+      id: 'Seminar internasional tentang transformasi digital dalam perspektif komunikasi Islam, ekonomi, hukum, dan pendidikan global.',
+      en: 'International seminar on digital transformation from the perspectives of Islamic communication, economics, law, and global education.'
+    },
+    'Pengabdian Masyarakat': { id: 'Pengabdian Masyarakat', en: 'Community Service' },
+    'Tim pendukung kegiatan pengabdian masyarakat — penguatan keterampilan digital siswa lewat media pembelajaran interaktif berbasis Microsoft PowerPoint, 28 Januari 2026.': {
+      id: 'Tim pendukung kegiatan pengabdian masyarakat — penguatan keterampilan digital siswa lewat media pembelajaran interaktif berbasis Microsoft PowerPoint, 28 Januari 2026.',
+      en: 'Supporting team for a community service program — strengthening students’ digital skills through interactive Microsoft PowerPoint learning media, 28 January 2026.'
+    },
+    'Seminar Karier': { id: 'Seminar Karier', en: 'Career Seminar' },
+    'IT Career Development — Membangun Karier IT yang Sukses di Era Digital': {
+      id: 'IT Career Development — Membangun Karier IT yang Sukses di Era Digital',
+      en: 'IT Career Development — Building a Successful IT Career in the Digital Era'
+    },
+    'Seminar karier yang diselenggarakan STMIK Antar Bangsa, 21 Juni 2025.': {
+      id: 'Seminar karier yang diselenggarakan STMIK Antar Bangsa, 21 Juni 2025.',
+      en: 'Career seminar hosted by STMIK Antar Bangsa, 21 June 2025.'
+    },
+    'Pelatihan Relawan': { id: 'Pelatihan Relawan', en: 'Volunteer Training' },
+    'Laznas PPPA Daarul Qur’an — pelatihan relawan siaga bencana, 28–29 Desember 2024 di Bogor, Jawa Barat.': {
+      id: 'Laznas PPPA Daarul Qur’an — pelatihan relawan siaga bencana, 28–29 Desember 2024 di Bogor, Jawa Barat.',
+      en: 'Laznas PPPA Daarul Qur’an — disaster preparedness volunteer training, 28–29 December 2024 in Bogor, West Java.'
+    },
+    'Pelatihan Kepemimpinan': { id: 'Pelatihan Kepemimpinan', en: 'Leadership Training' },
+    'Abang Camp Batch 4 — Membangun Kepemimpinan Melalui Tantangan': {
+      id: 'Abang Camp Batch 4 — Membangun Kepemimpinan Melalui Tantangan',
+      en: 'Abang Camp Batch 4 — Building Leadership Through Challenges'
+    },
+    'Diselenggarakan STMIK Antar Bangsa, 4–6 Oktober 2024 di Karawang.': {
+      id: 'Diselenggarakan STMIK Antar Bangsa, 4–6 Oktober 2024 di Karawang.',
+      en: 'Hosted by STMIK Antar Bangsa, 4–6 October 2024 in Karawang.'
+    },
+    'Ijazah Keilmuan': { id: 'Ijazah Keilmuan', en: 'Academic Certificate' },
+    'Dar al-Fatwa — Dewan Islam Tertinggi Australia. Ijazah atas kegiatan menyimak dan mempelajari kitab karya Syekh Ahmad bin Muhammad Ad-Dardir, disertai hadis Musalsal bil Mahabbah.': {
+      id: 'Dar al-Fatwa — Dewan Islam Tertinggi Australia. Ijazah atas kegiatan menyimak dan mempelajari kitab karya Syekh Ahmad bin Muhammad Ad-Dardir, disertai hadis Musalsal bil Mahabbah.',
+      en: 'Dar al-Fatwa — Australian Supreme Islamic Council. Certificate for attending and studying a work by Sheikh Ahmad bin Muhammad Ad-Dardir, accompanied by the hadith Musalsal bil Mahabbah.'
+    },
+    'Hubungi saya': { id: 'Hubungi saya', en: 'Get in touch' },
+    'Get in touch': { id: 'Hubungi saya', en: 'Get in touch' },
+    'Home': { id: 'Beranda', en: 'Home' },
+
+    'Kontak / 03': { id: 'Kontak / 03', en: 'Contact / 03' },
+    'Mari bekerja': { id: 'Mari bekerja', en: 'Let’s work' },
+    'sama.': { id: 'sama.', en: 'together.' },
+    'Lokasi': { id: 'Lokasi', en: 'Location' },
+    'Versi': { id: 'Versi', en: 'Version' },
+    '2026 © Edition': { id: '2026 © Edisi', en: '2026 © Edition' }
+  };
+
+  var pageMeta = {
+    index: {
+      id: {
+        title: 'FAISAL AKBAR. — Kreator Digital & Desainer Web',
+        description: 'FAISAL AKBAR. — Kreator Digital & Desainer Web. Menjelajahi teknologi, desain digital, dan pengalaman web yang bermakna.'
+      },
+      en: {
+        title: 'FAISAL AKBAR. — Digital Creator & Web Designer',
+        description: 'FAISAL AKBAR. — Digital Creator & Web Designer. Exploring technology, digital design, and meaningful web experiences.'
+      }
+    },
+    work: {
+      id: {
+        title: 'Karya — FAISAL AKBAR.',
+        description: 'Karya FAISAL AKBAR. — proyek desain antarmuka, pengalaman digital, dan pengembangan web.'
+      },
+      en: {
+        title: 'Work — FAISAL AKBAR.',
+        description: 'Work by FAISAL AKBAR. — interface design, digital experience, and web development projects.'
+      }
+    },
+    about: {
+      id: {
+        title: 'Tentang — FAISAL AKBAR.',
+        description: 'Tentang FAISAL AKBAR. — mahasiswa Sistem Informasi dari Riau yang tertarik pada UI/UX dan pengembangan web.'
+      },
+      en: {
+        title: 'About — FAISAL AKBAR.',
+        description: 'About FAISAL AKBAR. — an Information Systems student from Riau interested in UI/UX and web development.'
+      }
+    },
+    contact: {
+      id: {
+        title: 'Kontak — FAISAL AKBAR.',
+        description: 'Kontak FAISAL AKBAR. — email, Instagram, dan Dribbble untuk berkolaborasi.'
+      },
+      en: {
+        title: 'Contact — FAISAL AKBAR.',
+        description: 'Contact FAISAL AKBAR. — email, Instagram, and Dribbble for collaborations.'
+      }
+    }
+  };
+
+  function applyLanguage() {
+    document.documentElement.lang = language;
+
+    var file = location.pathname.split('/').pop() || 'index.html';
+    var pageKey = file.replace(/\.html$/, '') || 'index';
+    var info = pageMeta[pageKey];
+    if (info && info[language]) {
+      document.title = info[language].title;
+      var description = document.querySelector('meta[name="description"]');
+      if (description) description.setAttribute('content', info[language].description);
+    }
+
+    function translateNode(node) {
+      Array.prototype.slice.call(node.childNodes).forEach(function (child) {
+        if (child.nodeType === 3) {
+          var original = child.textContent.trim();
+          var key = original.replace(/\s+/g, ' ');
+          var entry = copy[key];
+          if (entry && entry[language] != null && key !== entry[language]) {
+            child.textContent = child.textContent.replace(original, entry[language]);
+          }
+        } else if (
+          child.nodeType === 1 &&
+          !/^(SCRIPT|STYLE|SVG)$/.test(child.nodeName)
+        ) {
+          translateNode(child);
+        }
+      });
+    }
+
+    translateNode(document.body);
+
+    ['aria-label', 'alt'].forEach(function (attribute) {
+      document.querySelectorAll('[' + attribute + ']').forEach(function (element) {
+        var key = element.getAttribute(attribute).trim();
+        var entry = copy[key];
+        if (entry && entry[language] != null) {
+          element.setAttribute(attribute, entry[language]);
+        }
+      });
+    });
+
+    document.querySelectorAll('[data-lang-set]').forEach(function (button) {
+      button.setAttribute(
+        'aria-pressed',
+        String(button.getAttribute('data-lang-set') === language)
+      );
+    });
+  }
+
+  function createLanguageSwitch() {
+    var group = document.createElement('div');
+    group.className = 'lang-switch';
+    group.setAttribute('role', 'group');
+    group.setAttribute('aria-label', copy['Bahasa'][language]);
+
+    ['id', 'en'].forEach(function (code) {
+      var button = document.createElement('button');
+      button.type = 'button';
+      button.setAttribute('data-lang-set', code);
+      button.setAttribute('aria-label', code === 'id' ? 'Bahasa Indonesia' : 'English');
+      button.textContent = code.toUpperCase();
+      group.appendChild(button);
+    });
+
+    return group;
+  }
+
+  document.querySelectorAll('.nav').forEach(function (nav) {
+    nav.appendChild(createLanguageSwitch());
+  });
+
+  document.querySelectorAll('.menu__panel').forEach(function (panel) {
+    var wrapper = document.createElement('div');
+    wrapper.className = 'menu__lang';
+    wrapper.appendChild(createLanguageSwitch());
+    var socials = panel.querySelector('.menu__socials');
+    if (socials) panel.insertBefore(wrapper, socials);
+    else panel.appendChild(wrapper);
+  });
+
+  document.addEventListener('click', function (event) {
+    if (!event.target || !event.target.closest) return;
+    var button = event.target.closest('[data-lang-set]');
+    if (!button) return;
+    var next = button.getAttribute('data-lang-set');
+    if (next === language) return;
+    saveLanguage(next);
+    location.reload();
+  });
+
+  applyLanguage();
+
   /* ---------- Preloader: salam berganti bahasa + lengkung ---------- */
 
   var preloader = document.querySelector('.preloader');
@@ -18,7 +360,9 @@
   if (preloader && !reduced) {
     var word = preloader.querySelector('.preloader__word');
     var curve = preloader.querySelector('.preloader__curve path');
-    var words = ['Halo', 'Bonjour', 'Ciao', 'Hola', 'こんにちは', 'Olá', 'Hallå', 'سلام'];
+    var words = language === 'id'
+      ? ['Halo', 'Bonjour', 'Ciao', 'Hola', 'こんにちは', 'Olá', 'Hallå', 'سلام']
+      : ['Hello', 'Halo', 'Bonjour', 'Ciao', 'Hola', 'こんにちは', 'Olá', 'Hallå'];
     var index = 0;
     var finished = false;
     var wordTimer;
