@@ -410,4 +410,44 @@
       window.setTimeout(function () { window.location.href = href; }, 280);
     });
   });
+
+  /* ---------- Nav: penanda bagian yang sedang dibaca ---------- */
+
+  var sectionIds = ['home', 'work', 'about', 'contact'];
+  var linksBySection = {};
+
+  document.querySelectorAll(
+    '.nav__links a[href^="#"], .menu__nav a[href^="#"]'
+  ).forEach(function (link) {
+    var id = link.getAttribute('href').slice(1);
+    if (sectionIds.indexOf(id) === -1) return;
+    (linksBySection[id] = linksBySection[id] || []).push(link);
+  });
+
+  function markSection(id) {
+    sectionIds.forEach(function (key) {
+      (linksBySection[key] || []).forEach(function (link) {
+        if (key === id) link.setAttribute('aria-current', 'location');
+        else link.removeAttribute('aria-current');
+      });
+    });
+  }
+
+  if ('IntersectionObserver' in window) {
+    var sectionObserver = new IntersectionObserver(
+      function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) markSection(entry.target.id);
+        });
+      },
+      { rootMargin: '-18% 0px -72% 0px', threshold: 0 }
+    );
+
+    sectionIds.forEach(function (id) {
+      var section = document.getElementById(id);
+      if (section) sectionObserver.observe(section);
+    });
+  }
+
+  markSection('home');
 })();

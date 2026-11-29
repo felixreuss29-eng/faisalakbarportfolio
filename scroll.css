@@ -1,0 +1,197 @@
+/* ============================================================
+   FAISAL AKBAR. — alur gulir satu halaman
+   HOME tetap utuh; Karya, Tentang, dan Kontak menjadi bagian
+   dari gulir yang sama, seperti ritme portfolio Dennis.
+   ============================================================ */
+
+.site {
+  position: relative;
+  overflow: hidden;
+}
+
+.scroll-section {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: clamp(92px, 13vh, 168px) var(--pad);
+  background: var(--bg);
+}
+
+.scroll-section + .scroll-section {
+  border-top: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+.scroll-section::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(
+      ellipse 52% 44% at 50% 12%,
+      rgba(255, 255, 255, 0.14),
+      transparent 72%
+    ),
+    radial-gradient(92% 74% at 50% 108%, rgba(37, 37, 37, 0.13), transparent 70%);
+}
+
+.scroll-section::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse 82% 86% at 50% 44%,
+    transparent 52%,
+    rgba(37, 37, 37, 0.1) 100%
+  );
+}
+
+.scroll-section--intro {
+  background: var(--bg-soft);
+}
+
+.scroll-section--intro::before {
+  background:
+    radial-gradient(
+      ellipse 46% 58% at 50% 26%,
+      rgba(255, 255, 255, 0.18),
+      transparent 74%
+    ),
+    radial-gradient(92% 74% at 50% 110%, rgba(37, 37, 37, 0.14), transparent 72%);
+}
+
+.scroll-section__inner {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 1180px;
+  margin: 0 auto;
+}
+
+/* ---------- Pernyataan pembuka ---------- */
+
+.statement {
+  max-width: 17ch;
+  margin: clamp(22px, 3.4vh, 40px) 0 0;
+  font-family: var(--font-display);
+  font-size: clamp(34px, 5.6vw, 78px);
+  font-weight: 600;
+  line-height: 1.04;
+  letter-spacing: -0.055em;
+  color: var(--text);
+}
+
+.scroll-section--intro .page__intro {
+  max-width: 640px;
+  color: var(--muted);
+}
+
+.scroll-section--intro .pill {
+  margin-top: clamp(28px, 4vh, 46px);
+}
+
+/* ---------- Judul bagian lebih ringan dari judul halaman ---------- */
+
+.scroll-section .page__title {
+  font-size: clamp(56px, 8.5vw, 116px);
+}
+
+.scroll-section .page__ghost {
+  top: clamp(12px, 3vh, 48px);
+}
+
+.scroll-work .work-list,
+.scroll-about .about-grid,
+.scroll-contact .contact-list {
+  margin-top: clamp(34px, 6vh, 74px);
+}
+
+/* ---------- Penanda bagian aktif di navigasi ---------- */
+
+.nav__links a[aria-current='location'],
+.menu__nav a[aria-current='location'] {
+  opacity: 1;
+}
+
+.nav__links a[aria-current='location']::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+/* ---------- Penutup halaman ---------- */
+
+.site-foot {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 26px var(--pad) 32px;
+  border-top: 1px solid rgba(0, 0, 0, 0.16);
+  background: var(--bg);
+  color: #000000;
+  font-size: 12px;
+}
+
+.site-foot > span:nth-child(2) {
+  opacity: 0.62;
+}
+
+.site-foot .pill {
+  color: #000000;
+  border-color: rgba(0, 0, 0, 0.4);
+}
+
+.site-foot .pill::before {
+  background: #000000;
+}
+
+.site-foot .pill::after {
+  background: #ffffff;
+}
+
+.site-foot .pill:hover,
+.site-foot .pill:focus-visible {
+  color: #ffffff;
+  border-color: #000000;
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 720px) {
+  .scroll-section {
+    padding: 82px var(--pad) 88px;
+  }
+
+  .statement {
+    max-width: none;
+    font-size: clamp(30px, 8.6vw, 48px);
+  }
+
+  .scroll-section .page__title {
+    font-size: clamp(52px, 15vw, 84px);
+  }
+
+  .scroll-section .page__ghost {
+    top: 18px;
+    font-size: 28vw;
+  }
+
+  .site-foot {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site *,
+  .site *::before,
+  .site *::after {
+    scroll-behavior: auto !important;
+  }
+}
